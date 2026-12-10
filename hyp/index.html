@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUYO — 34 гипотезы в примерах</title>
+<style>
+:root{--g:#1d8a4e;--gd:#0f5c33;--gl:#e6f4ec;--o:#f26a1b;--ol:#fff1e8;--ink:#17211b;--mut:#5d6b62;--bg:#f3f5f2;--line:#e3e8e4;--red:#e23b3b;--tg:#2aa3e0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit}
+.top{max-width:1180px;margin:0 auto;padding:20px 16px 6px}
+.bk{color:var(--g);font-weight:600;text-decoration:none;font-size:14px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 8px}
+.lead{color:var(--mut);max-width:860px;margin:0 0 10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin:6px 0 12px;align-items:center}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.lg1{width:22px;height:16px;border:2px dashed var(--o);border-radius:5px}
+.lg2{width:34px;border-bottom:2px dashed var(--o);height:10px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.flt button{border:1px solid var(--line);background:#fff;border-radius:18px;height:36px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
+.flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flt button i{font-style:normal;opacity:.6;font-size:12px;margin-left:4px}
+.list{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:18px}
+.h{display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;border:1px solid var(--line);border-radius:22px;padding:18px;align-items:start}
+.mk{background:var(--bg);border-radius:16px;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.no{font-weight:800;font-size:13px;background:var(--ink);color:#fff;border-radius:8px;padding:2px 9px}
+.wh{font-size:12.5px;font-weight:700;color:var(--gd);background:var(--gl);border-radius:8px;padding:2px 9px}
+.dn{font-size:12.5px;font-weight:700;color:#fff;background:var(--g);border-radius:8px;padding:2px 9px}
+.ice{margin-left:auto;display:flex;gap:6px;font-size:12px;color:var(--mut)}
+.ice span{background:var(--bg);border-radius:8px;padding:2px 8px}.ice b{color:var(--ink)}
+.ice .t{background:var(--ink);color:#fff}.ice .t b{color:#ffd23f}
+.h h2{font-size:19px;line-height:1.3;margin:10px 0 12px}
+.cap{background:var(--ol);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.cap>b,.why>b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--o);margin-bottom:4px}
+.cap p{margin:0 0 6px}.cap p:last-child{margin:0}
+.cap .k{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--o);color:#fff;font-size:11.5px;font-weight:800;margin-right:6px;vertical-align:1px}
+.why{font-size:14px;color:var(--ink);margin:0 0 8px}.why>b{color:var(--mut)}
+.mtr{font-size:14px}.mtr b{color:var(--mut);font-weight:600}
+@media(max-width:820px){.h{grid-template-columns:1fr;padding:12px}.ice{margin-left:0}h1{font-size:23px}}
+
+/* макети: фрагмент екрана телефону */
+.ph{width:300px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.07);font-size:13px;line-height:1.35;position:relative}
+.ph .im{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph .pad{padding:12px}
+.ph .nm{font-size:14px;font-weight:600;margin:0 0 4px}
+.ph .np{font-weight:800;font-size:18px}.ph .op{color:var(--mut);text-decoration:line-through;font-size:12px;margin-left:6px}
+.ph .b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:42px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:700;font-size:14px;margin-top:8px}
+.ph .b.o{background:var(--o)}.ph .b.w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.ph .b.tg{background:var(--tg)}.ph .b.k{background:var(--ink)}
+.ph .b.s{height:32px;font-size:12.5px;width:auto;padding:0 12px;margin:0;border-radius:10px}
+.ph .row{display:flex;gap:10px;align-items:center}
+.ph .row>div{flex:1;min-width:0}
+.ph .th{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.ph .bar{height:7px;border-radius:4px;background:var(--gl);overflow:hidden;margin:6px 0 4px}.ph .bar i{display:block;height:100%;background:var(--o)}
+.ph .mut{color:var(--mut);font-size:12px}
+.ph .fld{border:1px solid var(--line);border-radius:10px;height:40px;display:flex;align-items:center;padding:0 10px;gap:8px;margin-top:8px;font-size:14px}
+.ph .fld span{color:var(--mut)}.ph .fld small{margin-left:auto;color:var(--g);font-weight:700;font-size:11px}
+.ph .dim{background:rgba(23,33,27,.5);padding-top:70px}
+.ph .sheet{border-radius:18px 18px 0 0;background:#fff;padding:14px 12px 12px}
+.ph .sheet h4,.ph h4{margin:0 0 8px;font-size:16px}
+.ph .hdr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}
+.ph .hdr .r{margin-left:auto;display:flex;gap:12px;align-items:center}
+.ph .logo{color:var(--gd);font-size:19px;font-weight:900;letter-spacing:-.02em}.ph .logo i{color:var(--o);font-style:normal}
+.ph svg.ic{width:18px;height:18px;display:block}
+.ph .li{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.ph .li:first-child{border-top:0}
+.ph .li b{white-space:nowrap}
+.ph .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ph .tl{border:1.5px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:11.5px;position:relative}
+.ph .tl b{display:block;font-size:14px}.ph .tl.on{border-color:var(--g);background:var(--gl)}
+.ph .tl em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--o);color:#fff;font-style:normal;font-weight:800;font-size:10px;padding:0 6px;border-radius:6px}
+.ph .tl s{color:var(--red);text-decoration:none;font-weight:700}
+.ph .note{background:var(--ol);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:8px}
+.ph .okn{background:var(--gl);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:8px}
+.ph .chk{width:18px;height:18px;border-radius:5px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.ph .chk.off{background:#fff;box-shadow:inset 0 0 0 1.5px #b9c4bd}
+.ph .done{width:46px;height:46px;border-radius:50%;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin:4px auto 8px}
+.ph .c{text-align:center}
+.ph .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10.5px;text-align:center;line-height:1.25}
+.ph .steps i{display:flex;width:22px;height:22px;border-radius:7px;background:var(--o);color:#fff;font-style:normal;font-weight:800;align-items:center;justify-content:center;margin:0 auto 4px}
+.ph .crm{background:#1f2a24;color:#cfe3d6;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;padding:12px;border-radius:12px;line-height:1.5}
+.ph .crm b{color:#ffd23f}
+.ph .fade{opacity:.35}
+.ph .bad{position:relative;opacity:.6;text-decoration:line-through;text-decoration-color:var(--red)}
+.ph .bad::after{content:'✕ так не делать';position:absolute;right:8px;top:6px;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;text-decoration:none}
+.ph .cbar{background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px}
+.ph .cbar .bar{background:rgba(255,255,255,.18)}
+.ph .bnav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:8px 0;font-size:10.5px;color:var(--mut)}
+.ph .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph .mc{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);position:relative;font-size:12px}
+.ph .mc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ph .mc .t{padding:6px 8px}
+.ph .badge{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:7px}
+.ph .dash{border-bottom:1.5px dashed var(--o)}
+.ph .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;background:var(--bg);font-weight:600;font-size:12px;margin:4px 4px 0 0}
+.ph .ftr{background:var(--ink);color:#c9d3cc;font-size:11.5px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.ph .ftr b{color:#fff}
+.ph .gift{width:46px;height:46px;border-radius:10px;background:var(--o);flex:none;position:relative}
+.ph .gift::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:7px;margin-left:-3.5px;background:#ffd23f}
+.ph .gift::after{content:'';position:absolute;top:50%;left:0;right:0;height:7px;margin-top:-3.5px;background:#ffd23f}
+.ph .ba{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.ph .ba div{aspect-ratio:1;border-radius:10px;border:1.5px dashed #b9c4bd;display:flex;align-items:flex-end;padding:6px;font-weight:700;font-size:11.5px;background-size:cover;background-position:center}
+.ph .ba div span{background:#fff;border-radius:6px;padding:1px 6px}
+.ph .vid{position:relative;border-radius:10px;overflow:hidden;width:76px;height:96px;flex:none}
+.ph .vid img{width:100%;height:100%;object-fit:cover}
+.ph .vid i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ph .vid i::before{content:'';width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9)}
+.ph .vid i::after{content:'';position:absolute;border-left:9px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.ph .vid small{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9.5px;padding:0 4px;border-radius:4px}
+.ph .tmr{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px}
+.ph .li>div{flex:1;min-width:0}.ph .li>.b,.ph .li>.chk{flex:none}
+.ph .bad.note,.ph .ftr.bad{padding-top:24px}.ph .bad::after{top:4px;left:8px;right:auto}
+.ph .b.s{white-space:nowrap}
+/* рамка «що змінюється» з номером */
+.nw{outline:2px dashed var(--o);outline-offset:3px;border-radius:10px;position:relative;margin-top:10px}
+.nw::before{content:attr(data-t);position:absolute;top:-13px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--o);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 0 0 2px #fff}
+.mk>.nw{margin-top:0}
+</style>
+</head>
+<body>
+<div class="top">
+ <h1>34 гипотезы в примерах: как это выглядит на телефоне</h1>
+ <p class="lead">Каждая гипотеза нарисована на фрагменте экрана — как её увидит покупатель. Справа подпись: что значит каждый отмеченный элемент, почему он должен сработать и какой метрикой проверить. Порядок — по ICE, сверху самые выгодные и простые. Цены и фото — реальные товары buyo.uz.</p>
+ <div class="legend"><span><i class="lg1"></i>Оранжевая рамка с номером — что меняется. Номер = пункт подписи</span><span><i class="lg2"></i>Пунктиром — цифры из CRM и склада, в примере заглушки</span><span>Скидки за количество, сроки и суммы — примеры, их ставит владелец</span></div>
+ <div class="flt" id="flt"></div>
+</div>
+<div class="list" id="list"></div>
+
+<script>
+{
+const P = {"0": {"n": "Ёлочка новогодняя", "p": 399000, "o": 798000, "d": "-50%", "s": "В наличии", "b": "Новогодний декор для стола и полки"}, "1": {"n": "Перчатки флисовые женские с пряжкой", "p": 149000, "o": 339000, "d": "-56%", "s": "В наличии", "b": "Мягкий флис, руки в тепле"}, "2": {"n": "Носочки вязаные 5 пар", "p": 139000, "o": 309000, "d": "-55%", "s": "Заканчивается", "b": "Пять пар на всю зиму"}, "3": {"n": "Домашние меховые чулки", "p": 149000, "o": 298000, "d": "-50%", "s": "В наличии", "b": "Тепло ногам дома"}, "4": {"n": "Теплый топ набор 2 шт.", "p": 135000, "o": 270000, "d": "-50%", "s": "В наличии", "b": "Тёплый слой под одежду"}, "5": {"n": "Зимние водонепроницаемые перчатки", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Не промокают в снег"}, "6": {"n": "Зимняя шапка 2 в 1 с мехом женская", "p": 155000, "o": 282000, "d": "-45%", "s": "В наличии", "b": "Тепло голове в мороз"}, "7": {"n": "Женские флисовые брюки Ravelle", "p": 149000, "o": 271000, "d": "-45%", "s": "В наличии", "b": "Флис внутри — тепло без поддёвы"}, "8": {"n": "Мужские ботинки", "p": 295000, "o": 922000, "d": "-68%", "s": "В наличии", "b": "Тёплые ботинки на зиму"}, "9": {"n": "Мужская зимне-весенняя обувь с гибкой подошвой", "p": 275000, "o": 550000, "d": "-50%", "s": "В наличии", "b": "Гибкая подошва — удобно весь день"}, "10": {"n": "Карандаш для отбеливания зубов Dazzling White", "p": 149000, "o": 332000, "d": "-55%", "s": "В наличии", "b": "Белее улыбка — дома, без визита"}, "11": {"n": "Антивозрастной крем с пептидами и коллагеном", "p": 149000, "o": 298000, "d": "-50%", "s": "В наличии", "b": "Уход за кожей против морщин"}, "12": {"n": "Керамическое ремонтное средство для восстановления поверхностей", "p": 129000, "o": 430000, "d": "-70%", "s": "В наличии", "b": "Скрывает сколы и царапины"}, "13": {"n": "Распылитель масла", "p": 179000, "o": 597000, "d": "-70%", "s": "В наличии", "b": "Меньше масла, ровный слой"}, "14": {"n": "Отбеливающий очиститель посуды", "p": 125000, "o": 417000, "d": "-70%", "s": "В наличии", "b": "Отмывает нагар без усилий"}, "15": {"n": "Маскирующая пудра для головы", "p": 149000, "o": 298000, "d": "-50%", "s": "В наличии", "b": "Скрывает редкие волосы"}, "16": {"n": "Ночной крем от целлюлита", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Уход за кожей, пока вы спите"}, "17": {"n": "Пакеты для морозильной камеры", "p": 129000, "o": 258000, "d": "-50%", "s": "В наличии", "b": "Порядок в морозилке"}, "18": {"n": "Ультразвуковой отпугиватель вредителей для дома", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Против мышей и насекомых, без химии"}, "19": {"n": "Механические наколенники 2шт.", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Поддержка коленей"}, "20": {"n": "Чехол для мебели", "p": 249000, "o": 498000, "d": "-50%", "s": "В наличии", "b": "Защищает диван от пятен"}, "21": {"n": "Кухонный набор 3 в 1", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Три помощника для кухни"}, "22": {"n": "Высокоточные весы-ложка", "p": 159000, "o": 530000, "d": "-70%", "s": "В наличии", "b": "Точный вес прямо в ложке"}, "23": {"n": "Очиститель раковин и стока 2шт", "p": 125000, "o": 379000, "d": "-67%", "s": "В наличии", "b": "Убирает засор без сантехника"}, "24": {"n": "Термокружка-мешалка", "p": 149000, "o": 426000, "d": "-65%", "s": "В наличии", "b": "Размешивает сама"}, "25": {"n": "Ультра-впитывающие полотенца 4шт", "p": 249000, "o": 623000, "d": "-60%", "s": "В наличии", "b": "Быстро впитывают влагу"}, "26": {"n": "Треугольная швабра с поворотом на 360 градусов", "p": 165000, "o": 375000, "d": "-56%", "s": "В наличии", "b": "Достаёт до углов и под мебель"}, "27": {"n": "Водонепроницаемая клейкая лента", "p": 125000, "o": 278000, "d": "-55%", "s": "В наличии", "b": "Заклеит протечку"}, "28": {"n": "Вешалка с антискользящим покрытием", "p": 210000, "o": 447000, "d": "-53%", "s": "В наличии", "b": "Одежда не соскальзывает"}, "29": {"n": "Мужской набор", "p": 199000, "o": 586000, "d": "-66%", "s": "В наличии", "b": "Готовый подарок мужчине"}, "30": {"n": "Накладки для увеличения роста", "p": 149000, "o": 403000, "d": "-63%", "s": "В наличии", "b": "Плюс к росту незаметно"}, "31": {"n": "Самонагревающиеся наколенники", "p": 135000, "o": 365000, "d": "-63%", "s": "В наличии", "b": "Тепло и поддержка коленям"}, "32": {"n": "Орехокол", "p": 155000, "o": 419000, "d": "-63%", "s": "В наличии", "b": "Колет без осколков"}, "33": {"n": "Набор \"Глубокое очищение и уход\"", "p": 199000, "o": 498000, "d": "-60%", "s": "В наличии", "b": "Уход за кожей в одном наборе"}, "34": {"n": "Наклейки от пота", "p": 125000, "o": 278000, "d": "-55%", "s": "В наличии", "b": "Без пятен пота на одежде"}, "35": {"n": "Мужские духи с феромонами Lure", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Мужской аромат"}, "36": {"n": "Волшебный набор для творчества", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Занятие для ребёнка"}, "37": {"n": "Защитная пленка на стены", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Обновит стену без ремонта"}, "38": {"n": "Полирующий воск для дерева Beeswax", "p": 145000, "o": 290000, "d": "-50%", "s": "В наличии", "b": "Блеск и защита мебели"}, "39": {"n": "Набор для удобства на кухне 4в1", "p": 149000, "o": 596000, "d": "-75%", "s": "В наличии", "b": "Четыре вещи для кухни сразу"}, "40": {"n": "Готовый набор для дачи", "p": 175000, "o": 438000, "d": "-60%", "s": "В наличии", "b": "Полив, обрезка и сумка в одном наборе"}, "41": {"n": "Набор сияния и восстановления волос и кожи", "p": 199000, "o": 424000, "d": "-53%", "s": "В наличии", "b": "Уход за волосами и кожей"}, "42": {"n": "Набор лифтинг и омоложение", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Уход для упругой кожи"}, "43": {"n": "Секатор садовый универсальный", "p": 135000, "o": 540000, "d": "-75%", "s": "В наличии", "b": "Обрезка веток без усилий"}, "44": {"n": "Набор для автомобиля", "p": 199000, "o": 443000, "d": "-55%", "s": "В наличии", "b": "Всё нужное в машину"}, "45": {"n": "Набор для дома Light (вешалка + коробка для обуви + очиститель стока)", "p": 125000, "o": 500000, "d": "-75%", "s": "В наличии", "b": "Порядок в шкафу и чистый сток"}, "46": {"n": "Штора для окон Blackout", "p": 125000, "o": 278000, "d": "-55%", "s": "В наличии", "b": "Темно днём — спокойный сон"}, "47": {"n": "Жемчужный набор украшений 3в1", "p": 125000, "o": 358000, "d": "-65%", "s": "В наличии", "b": "Готовый подарок для неё"}, "48": {"n": "Ледоступы", "p": 149000, "o": 373000, "d": "-60%", "s": "В наличии", "b": "Не скользко на льду"}, "49": {"n": "Кулон \"Angel\" в коробке", "p": 99000, "o": 236000, "d": "-58%", "s": "В наличии", "b": "Подарок уже в коробке"}, "50": {"n": "Теплая блуза-майка с кружевом", "p": 125000, "o": 291000, "d": "-57%", "s": "В наличии", "b": "Тёплый слой под одежду"}, "51": {"n": "Термоноски мужские Camel", "p": 139000, "o": 309000, "d": "-55%", "s": "В наличии", "b": "Ноги в тепле"}, "52": {"n": "Компрессионные теплосберегающие чулки", "p": 99000, "o": 198000, "d": "-50%", "s": "В наличии", "b": "Держат тепло"}, "53": {"n": "Набор женских украшений (кольцо, колье и часы)", "p": 75000, "o": 150000, "d": "-50%", "s": "В наличии", "b": "Три украшения в наборе"}, "54": {"n": "Перчатки противоскользящие и морозостойкие", "p": 159000, "o": 318000, "d": "-50%", "s": "В наличии", "b": "Не скользят и не мёрзнут"}, "55": {"n": "Повязка на голову из кроличьего меха", "p": 135000, "o": 270000, "d": "-50%", "s": "В наличии", "b": "Уши в тепле"}, "56": {"n": "Ветрозащитные термоперчатки", "p": 85000, "o": 107000, "d": "-20%", "s": "В наличии", "b": "Не продувает ветром"}, "57": {"n": "Женская зимняя вязаная шапка-шарф", "p": 195000, "o": 650000, "d": "-70%", "s": "Заканчивается", "b": "Шапка и шарф в одном"}, "58": {"n": "Балаклава флисовая мужская", "p": 199000, "o": 664000, "d": "-70%", "s": "В наличии", "b": "Лицо и шея в тепле"}, "59": {"n": "Тапочки \"Авокадо\"", "p": 149000, "o": 373000, "d": "-60%", "s": "В наличии", "b": "Тёплые тапочки для дома"}, "60": {"n": "Женские зимние ботинки \"Furry\" + перчатки флисовые женские в подарок", "p": 295000, "o": 687000, "d": "-57%", "s": "Заканчивается", "b": "Перчатки в подарок"}, "61": {"n": "Утолщенные чулки женские 5 шт", "p": 195000, "o": 390000, "d": "-50%", "s": "В наличии", "b": "Пять пар тёплых чулок"}, "62": {"n": "Женские угги \"Orange\"", "p": 299000, "o": 598000, "d": "-50%", "s": "В наличии", "b": "Мягкие и тёплые"}, "63": {"n": "Уютный зимний флисовый пижамный комплект", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Тепло дома и во сне"}, "64": {"n": "Тёплые женские ортопедические ботинки", "p": 299000, "o": 598000, "d": "-50%", "s": "Заканчивается", "b": "Тёплые и удобные для стопы"}, "65": {"n": "Романтическая роза в подарочной коробке с украшениями", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Подарок в коробке с украшениями"}, "66": {"n": "Набор «Все для идеального образа»", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Всё для ухода в одном наборе"}, "67": {"n": "Элегантный женский шарф-утеплитель для шеи 3 шт.", "p": 185000, "o": 299000, "d": "-38%", "s": "В наличии", "b": "Три шарфа для шеи"}, "68": {"n": "Женские утепленные боты", "p": 299000, "o": 460000, "d": "-35%", "s": "В наличии", "b": "Тёплые зимние боты"}, "69": {"n": "Вязаная шапка с шарфом 2в1", "p": 185000, "o": 265000, "d": "-30%", "s": "В наличии", "b": "Комплект на зиму"}, "70": {"n": "Женская обувь ArcticEdge", "p": 320000, "o": 427000, "d": "-25%", "s": "Заканчивается", "b": "Тёплая обувь на зиму"}, "71": {"n": "Женские стёганые зимние ботинки", "p": 350000, "o": 467000, "d": "-25%", "s": "В наличии", "b": "Тёплые стёганые"}, "72": {"n": "Замшевые зимние сапожки Envity", "p": 285000, "o": 380000, "d": "-25%", "s": "Заканчивается", "b": "Замша, тепло зимой"}, "73": {"n": "Elaslim – женские колготки", "p": 165000, "o": 220000, "d": "-25%", "s": "В наличии", "b": "Тёплые колготки"}, "74": {"n": "Спортивные штаны из флиса", "p": 175000, "o": 219000, "d": "-20%", "s": "В наличии", "b": "Флис — тепло и удобно"}, "75": {"n": "Lixun тёплые кроссовки", "p": 240000, "o": 300000, "d": "-20%", "s": "В наличии", "b": "Кроссовки на зиму"}, "76": {"n": "AlpineValor – мужские ботинки", "p": 350000, "o": 438000, "d": "-20%", "s": "Заканчивается", "b": "Мужские зимние ботинки"}, "77": {"n": "Urbantimber – тёплые сапоги", "p": 385000, "o": 482000, "d": "-20%", "s": "Заканчивается", "b": "Тёплые сапоги"}, "78": {"n": "Тёплые женские ботиночки", "p": 349000, "o": 411000, "d": "-15%", "s": "В наличии", "b": "Тепло и легко"}, "79": {"n": "Extraordal Plus — бархатная женская шапка", "p": 180000, "o": 212000, "d": "-15%", "s": "В наличии", "b": "Бархатная и тёплая"}, "80": {"n": "Утеплённые сабо обувь", "p": 285000, "o": 336000, "d": "-15%", "s": "Заканчивается", "b": "Тёплые, легко надеть"}, "81": {"n": "Зимние термосапожки", "p": 340000, "o": 400000, "d": "-15%", "s": "В наличии", "b": "Ноги в тепле в мороз"}, "82": {"n": "Meris — Тёплая вязаная шапка", "p": 185000, "o": 206000, "d": "-10%", "s": "В наличии", "b": "Тёплая вязаная"}, "83": {"n": "Плюшевая пижама женская", "p": 299000, "o": 809000, "d": "-63%", "s": "Заканчивается", "b": "Мягкая и тёплая"}, "84": {"n": "Эспандер для ягодиц с комплектом резинок", "p": 125000, "o": 313000, "d": "-60%", "s": "В наличии", "b": "Тренировки дома"}, "85": {"n": "Мужская флисовая кофта", "p": 249000, "o": 623000, "d": "-60%", "s": "В наличии", "b": "Тёплая флисовая кофта"}, "86": {"n": "Тёплые тапки", "p": 185000, "o": 412000, "d": "-55%", "s": "В наличии", "b": "Тепло ногам дома"}};
+const H = [["Шторка", "После ввода телефона сразу создавать лид в CRM, даже если человек нажал «Продолжить покупки»", "Колл-центр перезвонит и по брошенной корзине — это главный актив модели", "Лиды на 100 визитов", 9, 8, 7, 50], ["Корзина", "Телефон из шторки подставлен, имя необязательно. Одно поле — одна кнопка", "Повторный ввод — лишний повод бросить", "Корзина → заявка", 7, 8, 9, 50], ["Корзина", "Форму поднять сразу под товары, подборки — ниже. Кнопка «К оформлению» прокручивает к форме", "Сейчас форма после «Товаров дня», «Боксов» и доставки — на телефоне 3–4 экрана скролла", "Начало оформления, заявки", 8, 7, 8, 45], ["Колл-центр", "Скрипт кросс-сейла по «К этому товару» и «Боксам» с теми же ценами, что на сайте", "Сайт и оператор предлагают одно и то же — меньше отказов", "Допродажи на звонке", 8, 7, 8, 45], ["Карточка", "Пакеты количества над кнопкой: 1 шт / 2 шт −15% / 3 шт −25% («Хит» на 2 шт)", "Для товаров по 125–199 тыс. пакет 2 шт сразу пробивает порог подарка 299 000. Самый дешёвый рост среднего чека", "Средний чек, доля заказов ≥ 2 шт", 9, 7, 7, 44], ["Карточка", "Именная гарантия «Сначала посмотрите — потом платите» строкой прямо под кнопкой", "Снятие риска сильнее скидки. При покупке онлайн главный страх — «пришлют не то»", "Конверсия в заявку", 7, 7, 9, 44], ["Карточка", "Мини-прогресс под ценой: «Добавьте ещё 1 товар — и тайный подарок ваш»", "Эффект цели: чем ближе финиш, тем сильнее тянет добрать. Механика видна там, где принимают решение", "Средний чек", 7, 7, 9, 44], ["Сквозное", "Мини-корзина внизу после первого «+»: сумма, прогресс до подарка, «Оформить» (сделано в прототипе)", "Обратная связь на каждое добавление. Незавершённая цель держит внимание", "Добавления → заявка, средний чек", 7, 7, 8, 39], ["Спасибо", "Страница «Заявка принята» с 3–4 товарами «добавить в эту же посылку» в один тап (сделано в прототипе)", "Самая тёплая точка воронки: решение принято, номер известен. Правило «пик и конец»", "Сумма допродаж после заявки", 8, 7, 7, 39], ["Карточка", "«Берут вместе» с галочками и общей ценой до кнопки (товар + 1–2 аксессуара со скидкой)", "Сейчас «К этому товару» есть только в корзине, а до неё доходит не каждый", "Доля заказов с 2+ SKU", 8, 7, 7, 39], ["Корзина", "Строка «Ещё X сум до подарка» с одной подсказкой ровно под нужную сумму («Добавьте Кулон Angel за 99 000 — подарок ваш»)", "Человеку не надо искать, чем добить корзину. Один вариант вместо десяти (закон Хика)", "Доля заказов ≥ 299 000", 7, 7, 8, 39], ["Сквозное", "Честные таймеры: «Товары дня» меняются в 00:00, таймер карточки — личный, 24 часа с первого визита, не сбрасывается при обновлении", "Обнуляющийся таймер покупатели замечают, это убивает доверие ко всем остальным обещаниям", "Возвраты, жалобы, конверсия", 7, 7, 8, 39], ["Карточка", "В пакетах по умолчанию выбран «2 шт», вариантов не больше трёх", "Эффект умолчания: большинство оставляет выбранное. Тест против «1 шт» по умолчанию", "Доля заказов ≥ 2 шт, отказы", 7, 6, 9, 38], ["Спасибо", "Номер заявки и конкретный срок: «позвоним в течение 15 минут, 9:00–21:00» (сделано в прототипе)", "Ожидание без срока = недозвоны и отмены. Чек-лист оформления: срок конкретный, не «скоро»", "Дозвон с первой попытки, отмены", 6, 7, 9, 38], ["Корзина", "Показать, что за подарок: «стоимостью до [сумма]» и фото коробки", "У бонуса должны быть имя и цена. «Тайный подарок» без ценности мотивирует слабо", "Доля заказов ≥ 299 000", 7, 6, 9, 38], ["Карточка", "Компактная шапка (назад, логотип, звонок, корзина) и мини-подвал вместо полного", "Убирает выходы с лендинга, оставляет связь с оператором", "Конверсия в заявку, выходы", 6, 7, 8, 34], ["Шторка", "Показывать всю корзину, итог и строку «до подарка», а не один товар (сделано в прототипе)", "Человек видит, сколько уже набрал, и добирает до порога", "Средний чек", 6, 7, 8, 34], ["Карточка", "Блок «Как сделать заказ» (4 шага, есть на сайте сейчас) вернуть в лендинг карточки", "Для холодного трафика из рекламы снимает страх «надо платить заранее»", "Конверсия в заявку", 6, 6, 9, 32], ["Корзина", "Мини-подвал вместо полного, без ссылок на каталог", "В корзине не должно быть каталога, баннеров и новостей", "Заявки", 5, 7, 9, 32], ["Главная и корзина", "Стек оффера: «С заказом от 299 000 вы получаете: подарок до X + проверку до оплаты + возврат 14 дней, от 599 000 — ещё и доставку» (сделано на главной)", "Сумма ценностей должна быть заметно больше цены — тогда заказ выглядит выгодной сделкой", "Средний чек", 6, 6, 8, 29], ["Лид-блок", "Под кнопкой: «позвоним один раз, без рассылок» и ссылка в Telegram для тех, кто не любит звонки (сделано)", "CTA: снять возражение прямо под кнопкой. Часть людей не оставит номер, но напишет", "Лиды с главной, чаты", 5, 6, 9, 27], ["Скидки", "Правило 100: для товаров дороже ~300 000 показывать выгоду суммой («−300 000 сум»), дешевле — процентом", "Крупная сумма выглядит весомее процента на дорогом товаре, и наоборот", "CTR карточек, конверсия", 5, 6, 9, 27], ["Главная", "«Вы недавно смотрели» для тех, кто пришёл на главную после карточки (сделано в прототипе)", "Возвращает к товару, по которому человек уже почти решился", "Возвраты в карточку, заявки", 6, 6, 7, 25], ["Карточка", "Апсейл в больший набор: «Возьмите бокс из 4 товаров — выгоднее на X»", "Боксы уже есть в корзине, их стоит показать на карточке похожего товара", "Доля боксов", 6, 6, 7, 25], ["Карточка", "Кнопка «Спросить в Telegram» рядом с «Перезвоните мне»", "Часть людей не оставит номер, но напишет", "Чаты → заявки", 5, 6, 8, 24], ["Карточка", "Блок «Решает проблему»: боль → результат → «до/после» в первом экране описания", "Такие товары покупают, чтобы решить задачу, а не ради характеристик", "Скролл, заявки", 6, 6, 6, 22], ["Карточка", "Счётчик заказов и остатка только из данных: «купили 214 раз за неделю», «осталось 9 шт»", "Социальное доказательство и дефицит — сильнейшие триггеры в импульсных товарах, но только правдивые", "Конверсия в заявку", 7, 6, 5, 21], ["Карточка", "UZ-версия для узбекоязычной рекламы: язык посадочной = язык объявления. RU остаётся основным", "Часть аудитории не читает по-русски. Переключатель в шапке, /uz/ с hreflang", "Конверсия UZ-трафика", 6, 7, 5, 21], ["Шторка", "Одна строка допродажи: «Добавьте за 49 000: защитная плёнка» с галочкой", "Решение «да» уже принято — добавить мелочь легко", "Доля шторок с допродажей", 6, 5, 7, 21], ["Карточка", "При уходе (кнопка «назад», 40 с бездействия) — шторка «Заберите со скидкой −10% — оставьте номер». Без перехвата кнопки «назад»", "Возвращает часть рекламного трафика. Перехват истории браузера — нарушение политики Google с 2026 года", "Лиды с ухода", 6, 5, 6, 18], ["Карточка", "Видео-отзывы покупателей на узбекском и русском в галерее", "Живые лица и знакомые интерьеры убеждают сильнее студийных фото поставщика", "Досмотр, заявки", 7, 6, 4, 17], ["Каталог", "Опт (мин. заказ, оптовые цены) прятать за ссылкой «Оптом», не показывать в рознице", "Состояния Wholesale и Minimum order отвлекают розничного покупателя", "Заявки", 3, 6, 8, 14], ["Карточка", "Рассрочка для товаров от 300 000 строкой под ценой", "В Узбекистане рассрочка — привычный способ платить за дорогие вещи", "Заявки на обувь и технику", 5, 5, 4, 10], ["Спасибо", "«Переслать подруге» в Telegram со скидкой для друга", "Рефералы — дешёвый трафик, Telegram — основной мессенджер", "Переходы по ссылкам", 4, 4, 6, 10]];
+const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' сум';
+const k1 = n => Math.round(n / 1000) * 1000;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = id => `img/p${id}.jpg`;
+const nm = id => esc(P[id].n);
+const N = (t, h, st = '') => `<div class="nw" data-t="${t}"${st ? ` style="${st}"` : ''}>${h}</div>`;
+const ph = h => `<div class="ph">${h}</div>`;
+const ico = {
+ phone: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ cart: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>',
+ shield: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1d8a4e" stroke-width="2.2" style="width:26px;height:26px;flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+};
+const hdrS = (lang = '') => `<div class="hdr"><span style="font-size:20px;line-height:1">‹</span><span class="logo">buyo<i>.</i></span><span class="r">${lang}${ico.phone}${ico.cart}</span></div>`;
+const hdrF = `<div class="hdr"><span style="font-size:18px">☰</span><span class="logo">buyo<i>.</i></span><span class="r"><span style="font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 6px">RU · UZ</span>${ico.phone}${ico.cart}</span></div>`;
+const price = id => `<div><span class="np">${fmt(P[id].p)}</span>${P[id].o ? `<span class="op">${fmt(P[id].o)}</span>` : ''}</div>`;
+const top = id => `<img class="im" src="${I(id)}" alt=""><div class="pad" style="padding-bottom:0"><div class="nm">${nm(id)}</div>${price(id)}</div>`;
+const item = (id, right = '') => `<div class="li"><img class="th" src="${I(id)}" alt=""><div><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nm(id)}</div><b>${fmt(P[id].p)}</b></div>${right}</div>`;
+const bar = (s, max = 299000) => `<div class="bar"><i style="width:${Math.min(100, s / max * 100)}%"></i></div>`;
+
+// дані прикладів
+const A = 13, GOAL = 299000;
+const ids = Object.keys(P).map(Number);
+const gap = GOAL - P[A].p;
+const fill = ids.filter(i => P[i].p >= gap && i !== A).sort((a, b) => P[a].p - P[b].p)[0];
+const cheap = ids.filter(i => P[i].p > 0).sort((a, b) => P[a].p - P[b].p)[0];
+const exp = ids.filter(i => P[i].o && P[i].p >= 280000).sort((a, b) => (P[b].o - P[b].p) - (P[a].o - P[a].p))[0];
+const lowd = ids.filter(i => P[i].o && P[i].p < 120000 && P[i].d).sort((a, b) => P[a].p - P[b].p)[0];
+const p2 = k1(P[A].p * 2 * .85), p3 = k1(P[A].p * 3 * .75);
+const tiles = sel => `<div class="tiles"><div class="tl${sel === 1 ? ' on' : ''}">1 шт<b>${(P[A].p / 1000)}k</b>${fmt(P[A].p).replace(' сум', '')}</div><div class="tl${sel === 2 ? ' on' : ''}"><em>Хит</em>2 шт <s>−15%</s><b>${p2 / 1000}k</b>${fmt(p2 / 2).replace(' сум', '')}/шт</div><div class="tl${sel === 3 ? ' on' : ''}">3 шт <s>−25%</s><b>${p3 / 1000}k</b>${fmt(p3 / 3).replace(' сум', '')}/шт</div></div>`;
+const tog = [A, 22, 24], togSum = tog.reduce((t, i) => t + P[i].p, 0), togNew = k1(P[A].p + (P[22].p + P[24].p) * .9);
+const ups = [53, 56, 49];
+
+// 34 макети в порядку H (за ICE) + підписи
+const M = [
+ // 1 Шторка: лід у CRM
+ [() => ph(`<div class="dim"><div class="sheet"><h4>Вы почти у цели</h4>${item(A)}<div class="fld"><span>+998</span>90 123 45 67</div><button class="b o">Оформить заказ</button>${N(1, '<button class="b w" style="margin:0">Продолжить покупки</button>')}</div></div>`)
+   + N(2, `<div class="ph"><div class="crm">CRM · новый лид · 12:41<br>+998 90 123 45 67<br>Корзина: ${nm(A)} — ${fmt(P[A].p)}<br>Статус: <b>брошенная корзина → перезвонить</b></div></div>`),
+  ['Человек ввёл номер, но нажал «Продолжить покупки», а не «Оформить заказ». Сейчас такой номер теряется.', 'Лид всё равно уходит в CRM — с номером, корзиной и статусом «брошенная корзина». Оператор перезванивает и закрывает заказ.']],
+ // 2 Кошик: телефон підставлено
+ [() => ph(hdrS() + `<div class="pad"><h4>Корзина · 1 товар</h4>${item(A)}<b style="display:block;margin-top:10px">Оформление</b>${N(1, `<div class="fld" style="margin:0"><span>+998</span>90 123 45 67<small>✓ из шторки</small></div>`)}${N(2, `<div class="fld" style="margin:0"><span>Имя — необязательно</span></div>`)}<button class="b o" style="margin-top:12px">Оформить заказ · ${fmt(P[A].p)}</button></div>`),
+  ['Номер, который человек уже ввёл в шторке, подставлен сам. Печатать второй раз не нужно.', 'Имя можно не заполнять — оператор спросит при звонке. Одно обязательное поле и одна кнопка.']],
+ // 3 Кошик: форма під товарами
+ [() => ph(hdrS() + `<div class="pad"><div class="row"><h4 style="margin:0">Корзина · 2 товара</h4>${N(2, '<button class="b k s">К оформлению ↓</button>', 'margin:0')}</div>${item(A)}${item(53)}${N(1, `<b>Оформление</b><div class="fld"><span>+998</span>90 123 45 67</div><button class="b o">Оформить заказ</button>`)}<div class="fade" style="margin-top:12px"><b>Товары дня</b><div class="g2" style="margin-top:6px"><div class="mc"><img src="${I(24)}" alt=""></div><div class="mc"><img src="${I(14)}" alt=""></div></div></div></div>`),
+  ['Форма оформления стоит сразу под товарами и попадает в первый экран корзины. «Товары дня» и «Боксы» уехали ниже (показаны бледно).', 'Кнопка «К оформлению» в заголовке прокручивает к форме, а не ведёт на новую страницу.']],
+ // 4 Колл-центр: скрипт
+ [() => ph(`<div class="pad"><h4>Скрипт оператора</h4><div class="mut" style="margin-bottom:6px">Заказ: ${nm(A)}</div><div class="li"><span class="chk">1</span><div>Подтвердить товар, адрес и день доставки</div></div>${N(1, `<div class="li" style="border:0"><img class="th" src="${I(22)}" alt=""><div>«К этому часто берут <b>${nm(22)}</b> — ${fmt(P[22].p)}, как на сайте»</div></div>`)}${N(2, `<div class="li" style="border:0"><img class="th" src="${I(39)}" alt=""><div>«Есть бокс для кухни — выгоднее на <b>${fmt(P[39].o - P[39].p)}</b>»</div></div>`)}<div class="li" style="margin-top:8px"><span class="chk">4</span><div>Назвать итог и напомнить: оплата при получении</div></div></div>`),
+  ['Оператор предлагает те же товары, что сайт показывает в «Берут вместе», и по той же цене.', 'Бокс — с той же выгодой, что на сайте. Клиент слышит то, что уже видел, поэтому меньше «я подумаю» и отказов.']],
+ // 5 Пакети кількості
+ [() => ph(top(A) + `<div class="pad">${N(1, tiles(2))}${N(2, `<div class="note" style="margin:0">2 шт = ${fmt(p2)} → <b>тайный подарок ваш</b></div>`)}<button class="b o">Заказать 2 шт · ${fmt(p2)}</button></div>`),
+  ['Три пакета над кнопкой: 1, 2 и 3 штуки, у «2 шт» метка «Хит» и цена за штуку.', 'Строка объясняет, зачем брать два: сумма сразу проходит порог подарка 299 000. Это самый дешёвый способ поднять средний чек.']],
+ // 6 Гарантія під кнопкою
+ [() => ph(top(A) + `<div class="pad"><button class="b o">Заказать — оплата при получении</button>${N(1, `<div class="row" style="padding:8px"> ${ico.shield}<div><b>Сначала посмотрите — потом платите</b><div class="mut">Платите курьеру, только когда увидите товар. Возврат 14 дней.</div></div></div>`)}</div>`),
+  ['Гарантия с именем — сразу под кнопкой, в момент сомнения «а вдруг пришлют не то». Тот же текст, что в блоке доверия на главной: одно обещание по всему сайту.']],
+ // 7 Міні-прогрес під ціною
+ [() => ph(top(A) + `<div class="pad">${N(1, `<div style="padding:4px 2px">${bar(P[A].p)}<div style="font-size:12.5px">Добавьте ещё <b>${fmt(gap)}</b> — и тайный подарок ваш</div></div>`)}<button class="b o">Заказать</button></div>`),
+  [`Под ценой — сколько осталось до подарка, если взять этот товар. Человек видит выгоду там, где решает, а не только в корзине.`]],
+ // 8 Міні-кошик
+ [() => ph(hdrF + `<div class="pad"><div class="g2 fade"><div class="mc"><img src="${I(10)}" alt=""></div><div class="mc"><img src="${I(32)}" alt=""></div></div>${N(1, `<div class="cbar"><div class="row"><div><b>2 товара · ${fmt(P[A].p + P[53].p)}</b>${bar(P[A].p + P[53].p, 599000)}<span style="font-size:11.5px;opacity:.8">Подарок ваш! До бесплатной доставки ещё ${fmt(599000 - P[A].p - P[53].p)}</span></div><button class="b o s">Оформить</button></div></div>`)}</div><div class="bnav"><span>Главная</span><span>Каталог</span><span>Звонок</span><span>Акции</span><span>Корзина</span></div>`),
+  ['После первого «+» над нижним меню появляется тёмная полоса: сумма, прогресс до подарка и доставки, кнопка «Оформить». Корзина всегда на виду, и видно, сколько добрать.']],
+ // 9 Спасибо: допродаж
+ [() => ph(`<div class="pad c"><div class="done">✓</div><h4>Заявка принята</h4><div class="mut">Оператор позвонит и подтвердит заказ</div></div><div class="pad" style="padding-top:0">${N(1, `<b>Добавить в эту же посылку?</b>${ups.map(i => item(i, '<button class="b s">+ Добавить</button>')).join('')}`)}</div>`),
+  ['Сразу после заявки — 3 недорогих товара «в эту же посылку» с кнопкой в один тап. Оператор увидит их в заказе при звонке. Решение уже принято, мелочь добавляют легко.']],
+ // 10 Беруть разом
+ [() => ph(`<img class="im" src="${I(A)}" alt="" style="aspect-ratio:2/1"><div class="pad"><div class="nm">${nm(A)}</div>${price(A)}${N(1, `<b>Берут вместе</b>${tog.map(i => item(i, '<span class="chk">✓</span>')).join('')}`)}${N(2, `<div class="okn" style="margin:0">Вместе: <b>${fmt(togNew)}</b> <span class="op">${fmt(togSum)}</span></div>`)}<button class="b o">Заказать 3 товара</button></div>`),
+  ['Товар и 1–2 подходящих к нему, галочки уже стоят — снять можно.', 'Общая цена со скидкой за комплект видна до кнопки. Сейчас «К этому товару» есть только в корзине, а до неё доходит не каждый.']],
+ // 11 Кошик: одна підказка до подарунка
+ [() => ph(hdrS() + `<div class="pad"><h4>Корзина · 1 товар</h4>${item(A)}${bar(P[A].p)}${N(1, `<div class="note" style="margin:0">Ещё <b>${fmt(gap)}</b> до подарка. Добавьте — и он ваш:${item(fill, '<button class="b s">+ Добавить</button>')}</div>`)}<button class="b o">Оформить заказ</button></div>`),
+  [`Одна подсказка ровно под недостающую сумму, а не подборка из десяти: «${P[fill].n}» за ${fmt(P[fill].p)} закрывает разницу. Подбирать автоматически по остатку до порога.`]],
+ // 12 Чесні таймери
+ [() => ph(`<div class="pad">${N(1, `<div class="row" style="padding:6px"><div><b>Товары дня</b><div class="mut">Подборка и цены меняются в 00:00 — для всех</div></div><span class="tmr">05:12:40</span></div>`)}${N(2, `<div class="row" style="padding:6px"><div><b>Цена для вас</b><div class="mut">24 часа с первого визита, не сбрасывается</div></div><span class="tmr">23:41:10</span></div>`)}<div class="bad note" style="margin-top:14px">00:09:59 → обновил страницу → снова 00:10:00</div></div>`),
+  ['Общий таймер — только если подборка правда меняется в 00:00.', 'Личный таймер карточки: 24 часа с первого визита, хранится в браузере и не обнуляется.', '✕ Таймер, который сбрасывается при обновлении, покупатели замечают — после этого не верят ни скидке, ни гарантии.']],
+ // 13 За замовчуванням 2 шт (A/B)
+ [() => ph(`<div class="pad"><div class="mut" style="margin-bottom:6px"><b>Вариант А</b> — как сейчас: выбрано 1 шт</div>${tiles(1)}<div class="mut" style="margin:16px 0 0"><b>Вариант Б</b> — выбрано 2 шт</div>${N(1, tiles(2))}<button class="b o">Заказать 2 шт · ${fmt(p2)}</button></div>`),
+  ['A/B-тест: в варианте Б по умолчанию выбран пакет «2 шт». Большинство оставляет то, что выбрано. Сравниваем долю заказов от 2 шт и отказы. Вариантов не больше трёх.']],
+ // 14 Спасибо: номер і строк
+ [() => ph(`<div class="pad c"><div class="done">✓</div><h4>Заявка № <span class="dash">48213</span> принята</h4></div><div class="pad" style="padding-top:0">${N(1, `<div class="okn" style="margin:0"><b>Позвоним в течение 15 минут</b><br>с номера +998 78 113-87-90, ежедневно 9:00–21:00</div>`)}<div class="steps" style="margin-top:14px"><div><i>1</i>Звонок</div><div><i>2</i>Сборка</div><div><i>3</i>Доставка 1–3 дня</div><div><i>4</i>Оплата курьеру</div></div></div>`),
+  ['Номер заявки и конкретный срок звонка вместо «скоро свяжемся». Человек ждёт звонка и берёт трубку — меньше недозвонов и отмен. 15 минут — пример, срок ставит колл-центр.']],
+ // 15 Що за подарунок
+ [() => ph(hdrS() + `<div class="pad"><h4>Корзина · 1 товар</h4>${item(A)}${N(1, `<div class="row" style="padding:6px"><span class="gift"></span><div><b>Тайный подарок стоимостью до <span class="dash">[сумма]</span></b><div class="mut">Положим в коробку с заказом от 299 000 сум</div></div></div>`)}${bar(P[A].p)}<div class="mut">Ещё ${fmt(gap)} — и подарок ваш</div></div>`),
+  ['У подарка появляются картинка и ценность. «Тайный подарок» без суммы мотивирует слабо, «подарок до N сум» — понятная выгода. Сумму и фото коробки даёт владелец.']],
+ // 16 Компактна шапка й мініпідвал
+ [() => ph(N(1, hdrS(), 'margin:8px 8px 0') + `<img class="im" src="${I(A)}" alt="" style="aspect-ratio:2/1;margin-top:8px"><div class="pad"><div class="nm">${nm(A)}</div><div class="mut">Описание, отзывы, «Берут вместе»…</div></div>` + N(2, `<div class="row" style="padding:8px 10px;background:#fff"><div><span class="np">${fmt(P[A].p)}</span></div><button class="b o s" style="height:40px">Заказать</button></div>`, 'margin:4px 8px') + N(3, `<div class="ftr" style="border-radius:10px"><b>+998 78 113-87-90</b><span>Telegram</span><span>Перезвоните мне</span><span>Возврат</span><span>Политика</span></div>`, 'margin:14px 8px 8px')),
+  ['На карточке шапка без каталога, поиска и бургера: назад, логотип, звонок, корзина.', 'Вместо нижнего меню — липкая кнопка «Заказать» с ценой.', 'Мини-подвал: телефон, Telegram, «Перезвоните мне», возврат. Человек из рекламы не уходит по меню, но может связаться.']],
+ // 17 Шторка: весь кошик
+ [() => ph(`<div class="dim"><div class="sheet"><h4>Вы почти у цели</h4>${N(1, [A, 53, 56].map(i => item(i)).join(''))}${N(2, `<div style="padding:4px 2px"><div class="row"><b>Итого</b><b style="margin-left:auto">${fmt(P[A].p + P[53].p + P[56].p)}</b></div>${bar(P[A].p + P[53].p + P[56].p, 599000)}<div class="mut">Подарок ваш! До бесплатной доставки ещё ${fmt(599000 - P[A].p - P[53].p - P[56].p)}</div></div>`)}<div class="fld"><span>+998</span>90 123 45 67</div><button class="b o">Оформить заказ</button></div></div>`),
+  ['В шторке видна вся корзина, а не только последний товар.', 'Итог и строка до подарка и доставки: видно, сколько уже набрано, и хочется добрать.']],
+ // 18 Як замовити в картці
+ [() => ph(top(A) + `<div class="pad"><button class="b o">Заказать — оплата при получении</button>${N(1, `<div style="padding:6px 2px"><b style="display:block;margin-bottom:8px">Как сделать заказ</b><div class="steps"><div><i>1</i>Оставьте номер</div><div><i>2</i>Звонок оператора</div><div><i>3</i>Доставка 1–3 дня</div><div><i>4</i>Оплата при получении</div></div></div>`)}</div>`),
+  ['4 шага прямо в карточке под кнопкой. Человек из рекламы ещё не знает, как здесь покупают: блок снимает страх «надо платить заранее» и «будут долго названивать».']],
+ // 19 Мініпідвал у кошику
+ [() => ph(hdrS() + `<div class="pad">${item(A)}<button class="b o">Оформить заказ</button></div>` + N(1, `<div class="ftr" style="border-radius:10px"><b>+998 78 113-87-90</b><span>Telegram</span><span>Возврат 14 дней</span><span>Политика</span></div>`, 'margin:0 8px 10px') + `<div class="ftr bad" style="margin:10px 8px;border-radius:10px;opacity:.5"><span>Каталог</span><span>Новости</span><span>Акции</span><span>Блог</span><span>Партнёрам</span><span>Опт</span></div>`),
+  ['В корзине — короткий подвал: телефон, Telegram, возврат, политика.', '✕ Полный подвал с каталогом, новостями и акциями уводит из корзины — убираем.']],
+ // 20 Стек оферу
+ [() => ph(`<div class="pad"><h4>Корзина · ${fmt(P[A].p + P[53].p)}</h4>${N(1, `<div style="padding:6px 2px"><b>С заказом от 299 000 вы получаете:</b>${[['Тайный подарок', 'до <span class="dash">[сумма]</span>'], ['Проверка до оплаты', 'бесплатно'], ['Возврат 14 дней', 'бесплатно'], ['От 599 000 — доставка', 'вместо <span class="dash">[тариф]</span>']].map(([a, b]) => `<div class="li"><span class="chk">✓</span><div>${a}</div><span class="mut">${b}</span></div>`).join('')}</div>`)}<button class="b o">Оформить заказ</button></div>`),
+  ['Всё, что человек получает за заказ, одним списком и с ценностью каждого пункта. Сумма бонусов заметно больше порога — заказ выглядит выгодной сделкой. На главной уже есть, добавить в корзину.']],
+ // 21 Лід-блок
+ [() => ph(`<div class="pad" style="background:var(--gd);color:#fff"><h4>Не знаете, что выбрать? Скидка −10% за номер</h4><div style="font-size:12.5px;opacity:.85">Оператор подберёт товары и закрепит скидку</div><div class="fld" style="background:#fff;color:var(--ink)"><span>+998</span>90 123 45 67</div><button class="b o">Получить скидку −10%</button>${N(1, `<div style="font-size:12px;padding:4px;opacity:.95">Позвоним один раз, без рассылок. Не любите звонки? <u>Напишите в Telegram</u></div>`)}</div>`),
+  ['Под кнопкой снимаем возражение «будут названивать»: позвоним один раз, без рассылок. Тем, кто не любит звонки, — ссылка в Telegram.']],
+ // 22 Правило 100
+ [() => ph(`<div class="pad"><div class="g2">${N(1, `<div class="mc"><img src="${I(exp)}" alt=""><span class="badge">−${fmt(P[exp].o - P[exp].p)}</span><div class="t"><b>${fmt(P[exp].p)}</b><br><span class="mut">дорогой товар</span></div></div>`, 'margin:12px 0 0')}${N(2, `<div class="mc"><img src="${I(lowd)}" alt=""><span class="badge">${esc(P[lowd].d)}</span><div class="t"><b>${fmt(P[lowd].p)}</b><br><span class="mut">недорогой товар</span></div></div>`, 'margin:12px 0 0')}</div></div>`),
+  [`Дорогой товар (от ~300 000): выгода суммой. «−${fmt(P[exp].o - P[exp].p)}» звучит весомее процента.`, `Недорогой: выгода процентом. «${P[lowd].d}» звучит сильнее, чем «−${fmt(P[lowd].o - P[lowd].p)}». Правило 100 из психологии цен.`]],
+ // 23 Ви нещодавно дивились
+ [() => ph(hdrF + `<div class="pad">${N(1, `<b>Вы недавно смотрели</b>${[32, 26].map(i => item(i, '<button class="b s">Заказать</button>')).join('')}`)}<div class="fade" style="margin-top:12px"><b>Что нужно сделать?</b></div></div>`),
+  ['Тем, кто уже был на карточке из рекламы и пришёл на главную, — их товары сверху и кнопка «Заказать». Возвращает к товару, по которому человек почти решился. Новому посетителю блок не показывается.']],
+ // 24 Апсейл у бокс
+ [() => ph(top(A) + `<div class="pad"><button class="b o">Заказать</button>${N(1, `<div class="row" style="padding:6px"><img class="th" src="${I(39)}" alt=""><div><b>Возьмите бокс для кухни</b><div style="font-size:12px">${nm(39)} — выгоднее на <b style="color:var(--g)">${fmt(P[39].o - P[39].p)}</b></div></div></div><button class="b w" style="margin-top:4px">Смотреть бокс · ${fmt(P[39].p)}</button>`)}</div>`),
+  ['На карточке товара, который входит в бокс, — предложение взять весь набор с выгодой в сумах. Сейчас боксы видят только в корзине.']],
+ // 25 Спитати в Telegram
+ [() => ph(top(A) + `<div class="pad"><button class="b o">Заказать — оплата при получении</button><button class="b w">Перезвоните мне</button>${N(1, '<button class="b tg" style="margin:0">Спросить в Telegram</button>')}</div>`),
+  ['Рядом с «Перезвоните мне» — кнопка в Telegram. Часть людей не оставит номер, но напишет вопрос — и это тоже лид для оператора.']],
+ // 26 Вирішує проблему
+ [() => ph(`<img class="im" src="${I(14)}" alt="" style="aspect-ratio:2/1"><div class="pad"><div class="nm">${nm(14)}</div>${price(14)}${N(1, `<b>Нагар на посуде → отмывается без усилий</b><div class="ba"><div><span>Было</span></div><div><span>Стало</span></div></div><div class="mut" style="margin-top:4px">[фото до и после — съёмка или от покупателей]</div>`)}<div class="mut" style="margin-top:10px">Характеристики ↓</div></div>`),
+  ['Первый экран описания — не характеристики, а задача: «было → стало» и фото до и после. Такие товары покупают, чтобы решить проблему. Фото — только настоящие: своя съёмка или от покупателей.']],
+ // 27 Лічильники з даних
+ [() => ph(top(A) + `<div class="pad">${N(1, `<div style="padding:4px"><span class="dash">Купили 214 раз за неделю</span> · <span class="dash">Осталось 9 шт</span><div class="mut">из CRM и склада, обновляется раз в час</div></div>`)}<button class="b o">Заказать</button></div>`),
+  ['Счётчики только из данных: заказы — из CRM, остаток — со склада. Пунктир значит, что число подставляется из базы. Правдивая цифра — сильный довод, выдуманная — повод не верить всему остальному.']],
+ // 28 UZ-версія
+ [() => ph(hdrS(N(1, '<span style="font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 6px">RU · <b style="color:var(--g)">UZ</b></span>', 'margin:0')) + `<img class="im" src="${I(A)}" alt="" style="aspect-ratio:2/1"><div class="pad"><div class="nm">[nomi o'zbek tilida]</div><span class="np">${fmt(P[A].p).replace('сум', "so'm")}</span><button class="b o">Buyurtma berish</button><div class="mut" style="margin-top:6px">Yetkazib berish 1–3 kun · Qabul qilganda to'lov</div></div>`),
+  ['Узбекоязычная реклама ведёт на /uz/: вся карточка на узбекском, валюта «so\'m». RU остаётся основным, переключатель в шапке. Тексты на макете — пример, переводит носитель языка.']],
+ // 29 Шторка: один рядок допродажу
+ [() => ph(`<div class="dim"><div class="sheet"><h4>Вы почти у цели</h4>${item(A)}${N(1, `<div class="row" style="padding:6px"><span class="chk off"></span><img class="th" src="${I(cheap)}" alt="" style="width:36px;height:36px"><div style="font-size:12.5px">Добавьте за <b>${fmt(P[cheap].p)}</b>: ${nm(cheap)}</div></div>`)}<div class="fld"><span>+998</span>90 123 45 67</div><button class="b o">Оформить заказ</button></div></div>`),
+  ['Одна строка с галочкой: недорогой товар к заказу. Не подборка, а одно предложение — «да» уже сказано, мелочь добавляют легко. Галочка не стоит заранее — только добровольно.']],
+ // 30 Шторка при виході
+ [() => ph(`<div class="dim" style="padding-top:110px"><div class="sheet">${N(1, `<div style="padding:4px"><h4>Заберите со скидкой −10%</h4><div class="mut">Оставьте номер — закрепим цену на ${nm(A)}</div><div class="fld"><span>+998</span>90 123 45 67</div><button class="b o">Закрепить скидку</button><div class="mut c" style="margin-top:6px">Позвоним один раз · Закрыть ✕</div></div>`)}</div></div>`),
+  ['Шторка появляется после 40 секунд бездействия, один раз за визит. Кнопку «назад» не перехватываем: подмена истории браузера нарушает правила Google с 2026 года. Возвращает часть рекламного трафика номером.']],
+ // 31 Відеовідгуки
+ [() => ph(`<img class="im" src="${I(62)}" alt=""><div class="pad">${N(1, `<div class="row" style="gap:6px;padding:2px">${[62, 8].map((i, k) => `<div class="vid"><img src="${I(i)}" alt=""><i></i><small>${k ? 'Отзыв · RU' : 'Sharh · UZ'}</small></div>`).join('')}<div class="vid" style="background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);text-align:center">ещё 4 видео</div></div>`)}<div class="nm" style="margin-top:10px">${nm(62)}</div>${price(62)}</div>`),
+  ['В галерее карточки — короткие видео покупателей на узбекском и русском. Живые лица и знакомые интерьеры убеждают сильнее студийных фото поставщика.']],
+ // 32 Опт за посиланням
+ [() => ph(top(A) + `<div class="pad"><button class="b o">Заказать</button>${N(1, '<div style="padding:4px;font-size:12.5px"><u style="color:var(--g)">Оптом — от 10 шт →</u></div>')}<div class="bad note" style="margin-top:14px">Wholesale · Minimum order: 10 · Оптовая цена ...</div></div>`),
+  ['Розничный покупатель видит одну цену и кнопку. Опт — маленькой ссылкой на отдельную страницу.', '✕ Блоки «Wholesale» и «Minimum order» прямо в карточке путают розничного покупателя.']],
+ // 33 Розстрочка
+ [() => ph(top(exp) + `<div class="pad">${N(1, `<div style="padding:4px">или <b class="dash">от ${fmt(k1(P[exp].p / 6))}/мес</b> в рассрочку<div class="mut">через партнёра по рассрочке</div></div>`)}<button class="b o">Заказать</button></div>`),
+  ['Для товаров от 300 000 — строка рассрочки под ценой. В Узбекистане так привычно платить за обувь и технику. Партнёра и срок выбирает владелец.']],
+ // 34 Переслати подрузі
+ [() => ph(`<div class="pad c"><div class="done">✓</div><h4>Заявка принята</h4><div class="mut">Оператор позвонит и подтвердит заказ</div></div><div class="pad" style="padding-top:0">${N(1, `<div style="padding:4px"><button class="b tg" style="margin:0">Отправить подруге в Telegram</button><div class="mut c" style="margin-top:6px">Ей −10% на первый заказ, вам — <span class="dash">[бонус]</span></div></div>`)}</div>`),
+  ['На странице «Спасибо» — ссылка для подруги в Telegram со скидкой. Рефералы — дешёвый трафик, Telegram — основной мессенджер в Узбекистане. Бонус пригласившему решает владелец.']]
+];
+
+const done = s => /\(сделано/.test(s);
+const clean = s => s.replace(/\s*\(сделано[^)]*\)/, '');
+const place = w => w.split(' и ')[0];
+const groups = ['Все', ...new Set(H.map(h => place(h[0])))];
+const $flt = document.getElementById('flt');
+const render = g => {
+ $flt.innerHTML = groups.map(x => `<button class="${x === g ? 'on' : ''}" data-g="${x}">${x}<i>${x === 'Все' ? H.length : H.filter(h => place(h[0]) === x).length}</i></button>`).join('');
+ document.getElementById('list').innerHTML = H.map((h, i) => [h, i]).filter(([h]) => g === 'Все' || place(h[0]) === g).map(([h, i]) => { const [mk, cap] = M[i];
+  return `<article class="h" id="h${i + 1}"><div class="mk">${mk()}</div><div>
+  <div class="meta"><span class="no">№${i + 1}</span><span class="wh">${esc(h[0])}</span>${done(h[1]) ? '<span class="dn">Сделано в прототипе</span>' : ''}<span class="ice"><span>I <b>${h[4]}</b></span><span>C <b>${h[5]}</b></span><span>E <b>${h[6]}</b></span><span class="t">ICE <b>${h[7]}</b></span></span></div>
+  <h2>${esc(clean(h[1]))}</h2>
+  <div class="cap"><b>Подпись к макету</b>${cap.map((c, k) => `<p>${cap.length > 1 || /✕/.test(c) ? (c.startsWith('✕') ? '' : `<span class="k">${k + 1}</span>`) : '<span class="k">1</span>'}${esc(c)}</p>`).join('')}</div>
+  <p class="why"><b>Почему сработает</b>${esc(h[2])}</p>
+  <div class="mtr"><b>Метрика:</b> ${esc(h[3])}</div></div></article>`; }).join('');
+};
+$flt.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { render(b.dataset.g); scrollTo({top: 0}); } });
+render('Все');
+}
+</script>
+</body>
+</html>

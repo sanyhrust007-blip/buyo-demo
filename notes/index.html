@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUYO — прототип главной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: базар-распродажа, громко, но опрятно: цены и выгода крупно
+   IDEA: витрина-«прилавок дня» — каждый блок продаёт, ведёт в карточку или в лид
+   PICTURE: реальные товары BUYO, ценники-наклейки со скидкой
+   COLOUR and TYPE: зелёный BUYO, оранжевый для срочности, красный только для скидок; Golos Text
+   LAYOUT: mobile-first 390, ПК 1240 в сетке 5–6 колонок */
+:root{--g:#1d8a4e;--gd:#0f5a32;--gl:#e9f6ee;--o:#f26a1b;--ol:#fff1e8;--r:#e5322d;--ink:#17211b;--mut:#5d6a62;--bg:#f4f6f4;--card:#fff;--line:#e3e8e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+.ph{border-bottom:1.5px dashed currentColor}
+/* промо-полоса */
+.promo{background:var(--gd);color:#fff;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.promo .tk{display:inline-flex;gap:40px;padding:7px 0;animation:tk 28s linear infinite}
+.promo span{display:inline-flex;align-items:center;gap:6px}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* шапка */
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hrow{display:flex;align-items:center;gap:10px;height:54px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.5px;color:var(--gd)}.logo b{color:var(--o)}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;position:relative}
+.ib svg{width:22px;height:22px}
+.badge{position:absolute;top:2px;right:0;background:var(--o);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.lang{font-weight:700;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.sp{flex:1}
+.srow{display:flex;gap:8px;padding:0 0 10px}
+.cbtn{display:flex;align-items:center;gap:6px;background:var(--g);color:#fff;font-weight:700;border-radius:12px;padding:0 14px;height:44px;white-space:nowrap}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:0 12px;height:44px;color:var(--mut)}
+.search input{border:0;background:none;font:inherit;font-size:16px;width:100%;outline:0;color:var(--ink)}
+.dnav,.dphone{display:none}
+/* общие */
+section{margin:14px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.sh h2{font-size:21px;line-height:1.15;margin:0;font-weight:800}
+.sh p{margin:3px 0 0;color:var(--mut);font-size:13px}
+.more{color:var(--g);font-weight:700;font-size:14px;white-space:nowrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.rail>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;font-weight:700;font-size:16px;background:var(--g);color:#fff;width:100%}
+.btn.o{background:var(--o)}
+.btn.w{background:#fff;color:var(--gd)}
+/* карточка товара */
+.pc{background:var(--card);color:var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pc .im{aspect-ratio:1;background:#eef1ee;position:relative}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.dsc{position:absolute;left:8px;top:8px;background:var(--r);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 7px}
+.tag{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--o);font-weight:700;font-size:11px;border-radius:7px;padding:2px 6px}
+.pc .bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pc .nm{font-size:13.5px;line-height:1.3;height:2.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc .pr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.np{font-weight:800;font-size:16px;white-space:nowrap}
+.np .cur{font-size:.72em;font-weight:700}
+.op{color:var(--mut);text-decoration:line-through;font-size:12px;white-space:nowrap}
+.add{width:38px;height:38px;border-radius:12px;background:var(--gl);color:var(--g);display:grid;place-items:center;flex:none}
+.add svg{width:20px;height:20px}
+.add.ok{background:var(--g);color:#fff}
+.sold{height:5px;background:#f1e2d8;border-radius:3px;overflow:hidden;margin-top:4px}.sold i{display:block;height:100%;background:var(--o)}
+.sl{font-size:11px;color:var(--o);font-weight:600}
+.rk{position:absolute;right:8px;top:8px;background:var(--ink);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:2px 7px}
+/* герой */
+.hero{display:grid;gap:10px;margin-top:12px}
+.hb{border-radius:20px;background:radial-gradient(120% 90% at 100% 0,#2aa862 0,var(--gd) 60%);color:#fff;padding:18px 16px;position:relative;overflow:hidden}
+.hb h1{font-size:26px;line-height:1.05;margin:4px 0 8px;font-weight:800}
+.hb .k{font-size:13px;font-weight:600;opacity:.9}
+.hb .big{color:#ffd23f}
+.cd{display:flex;gap:6px;align-items:center;margin:8px 0 12px;font-size:12px}
+.cd b{background:rgba(255,255,255,.16);border-radius:10px;padding:6px 8px;font-size:18px;min-width:44px;text-align:center}
+.hb .art{position:absolute;right:-26px;bottom:-18px;width:36%;max-width:220px;transform:rotate(8deg);border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.hb .cta{position:relative;z-index:1;max-width:64%}
+.deal{background:#fff;border-radius:20px;padding:12px;display:grid;grid-template-columns:42% 1fr;gap:12px;border:2px solid var(--o)}
+.deal .im{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1}
+.deal .im img{width:100%;height:100%;object-fit:cover}
+.deal h3{margin:2px 0 4px;font-size:16px;line-height:1.25}
+.lbl{display:inline-flex;align-items:center;gap:5px;background:var(--ol);color:var(--o);font-weight:800;font-size:12px;border-radius:8px;padding:3px 8px}
+.deal .np{font-size:22px}
+/* доверие */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trust div{background:#fff;border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center;font-size:12.5px;line-height:1.25}
+.trust b{display:block;font-size:13.5px}
+.trust svg{width:28px;height:28px;flex:none;color:var(--g)}
+/* категории-кружки */
+.cats{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.cat{flex:none;width:72px;text-align:center;font-size:12px;font-weight:600;line-height:1.2}
+.cat .c{width:68px;height:68px;margin:0 auto 5px;border-radius:50%;padding:3px;background:conic-gradient(var(--o),var(--g),var(--o))}
+.cat .c img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
+/* прогресс подарка */
+.gift{background:#fff;border-radius:18px;padding:14px;border:1.5px dashed var(--g)}
+.gift h3{margin:0 0 4px;font-size:17px}
+.gift p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.bar{position:relative;height:8px;background:var(--gl);border-radius:4px;margin:18px 13px 46px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--o);border-radius:4px;transition:width .4s}
+.ms{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--o);display:grid;place-items:center}
+.ms svg{width:14px;height:14px;color:var(--o)}
+.ms span{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;color:var(--mut);text-align:center;line-height:1.2}
+.ms:first-of-type span{left:-2px;transform:none;text-align:left}.ms:last-of-type span{left:auto;right:-2px;transform:none;text-align:right}
+.gnote{font-weight:700;color:var(--gd);font-size:14px}
+/* таймер-шапка товаров дня */
+.flash{background:var(--ol);border-radius:20px;padding:4px 12px 12px}
+.flash .sh{margin-top:12px}
+.tmr{display:inline-flex;gap:4px;align-items:center;font-weight:800;color:var(--o);font-size:14px}
+.tmr b{background:var(--o);color:#fff;border-radius:6px;padding:1px 5px}
+/* проблемы */
+.prob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pb{background:#fff;border-radius:16px;padding:10px;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center}
+.pb img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.pb b{font-size:13.5px;line-height:1.25;display:block}
+.pb small{color:var(--g);font-weight:700;font-size:12px}
+/* боксы */
+.box .pc .bd{gap:4px}
+.save{font-size:12px;font-weight:700;color:var(--g)}
+.boxhead{background:var(--gd);color:#fff;border-radius:20px;padding:14px 14px 12px}
+.boxhead .sh{margin:0 0 10px}.boxhead .sh p{color:#cfe9da}
+/* лид-баннер */
+.lead{background:var(--o);color:#fff;border-radius:20px;padding:16px;display:grid;gap:10px}
+.lead h3{margin:0;font-size:20px;line-height:1.15}
+.lead p{margin:0;font-size:13.5px;opacity:.95}
+.tel{display:flex;background:#fff;border-radius:14px;overflow:hidden;height:50px}
+.tel span{display:grid;place-items:center;padding:0 10px;color:var(--ink);font-weight:700;border-right:1px solid var(--line)}
+.tel input{border:0;font:inherit;font-size:16px;padding:0 12px;width:100%;outline:0}
+.lead .btn{background:var(--ink)}
+/* табы подарков */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;background:#fff;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* видео */
+.vid{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:9/14;background:#222}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:center}
+.vid .pl i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.vid .cap{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.25}
+.vid .cap b{display:block;color:var(--g)}
+/* отзывы */
+.rv{background:#fff;border-radius:16px;padding:12px;font-size:13.5px}
+.rv .st{color:#f5a400;letter-spacing:1px}
+.rv .who{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12.5px}
+.rv .who img{width:38px;height:38px;border-radius:9px;object-fit:cover}
+.revs{grid-auto-columns:82%}
+.rsum{background:#fff;border-radius:16px;padding:12px;display:flex;gap:14px;align-items:center}
+.rsum b{font-size:34px;font-weight:800}
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.step{background:#fff;border-radius:16px;padding:12px;font-size:13px;color:var(--mut)}
+.step b{display:block;color:var(--ink);font-size:15px;margin:6px 0 2px}
+.step i{font-style:normal;width:30px;height:30px;border-radius:10px;background:var(--o);color:#fff;font-weight:800;display:grid;place-items:center}
+/* faq */
+details{background:#fff;border-radius:14px;padding:0 14px;margin-bottom:8px}
+summary{font-weight:700;padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--g);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 14px;color:var(--mut)}
+/* телеграм */
+.tg{background:#229ed9;color:#fff;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center}
+.tg h3{margin:0 0 2px;font-size:17px}.tg p{margin:0;font-size:13px;opacity:.95}
+.tg a{background:#fff;color:#1b7fb0;font-weight:700;border-radius:12px;padding:10px 14px;white-space:nowrap}
+/* подвал */
+footer{background:var(--ink);color:#cdd6d0;margin-top:26px;padding:26px 0 30px;font-size:14px}
+.fgrid{display:grid;gap:22px}
+footer h4{color:#fff;margin:0 0 8px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.pays{display:flex;gap:6px;flex-wrap:wrap}.pays span{background:#2a352e;border-radius:8px;padding:5px 9px;font-weight:700;font-size:12.5px;color:#fff}
+.cb{display:flex;gap:8px;margin-top:10px}.cb button{flex:1;height:42px;border-radius:12px;background:#2a352e;color:#fff;font-weight:600;font-size:13.5px}
+/* нижняя навигация */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(5,1fr);height:62px;padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);position:relative}
+.bnav a.on{color:var(--g)}
+.bnav svg{width:22px;height:22px}
+.bnav .call{color:#fff}.bnav .call span{background:var(--o);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-top:-18px;box-shadow:0 6px 14px rgba(242,106,27,.45)}
+/* тост соц.доказательства */
+.toast{position:fixed;left:10px;bottom:72px;z-index:45;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px 12px 8px 8px;display:flex;gap:8px;align-items:center;font-size:12.5px;max-width:320px;transform:translateY(140%);opacity:0;transition:.35s}
+.toast.on{transform:none;opacity:1}
+.toast img{width:40px;height:40px;border-radius:9px;object-fit:cover}
+/* шторка лида */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.5);display:none;align-items:end;justify-content:center}
+.sheet.on{display:flex}
+.sh-in{background:#fff;width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:16px 16px 22px;display:grid;gap:12px}
+.sh-in h3{margin:0;font-size:20px}
+.sh-in .x{justify-self:end;width:36px;height:36px;border-radius:50%;background:var(--bg);margin-bottom:-36px}
+.mini{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px}
+.mini img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.sh-in small{color:var(--mut);font-size:12px}
+.err{color:var(--r);font-size:12.5px;display:none}
+.done{text-align:center;display:none}
+.toastc{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;display:none;max-width:92vw;text-align:center}
+/* вы смотрели */
+.seen{background:#fff;border-radius:18px;padding:12px;display:grid;gap:10px}
+.seen h3{margin:0;font-size:16px}
+.seen .row{display:grid;grid-template-columns:1fr;gap:8px}
+.sc{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px}
+.sc img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+.sc .tx{flex:1;font-size:13px;line-height:1.25}
+.sc .tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.sc .np{font-size:14px}
+.sc button{background:var(--o);color:#fff;font-weight:700;border-radius:10px;height:38px;padding:0 12px;white-space:nowrap;font-size:13px;flex:none}
+.sc button.g{background:var(--gl);color:var(--g)}.sc button.ok{background:var(--g);color:#fff}
+/* стек оффера */
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.offer div{background:var(--gl);border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.3;color:var(--mut)}
+.offer b{display:block;color:var(--ink);font-size:13.5px}
+/* мини-корзина */
+.cbar{position:fixed;left:8px;right:8px;bottom:70px;z-index:44;background:var(--ink);color:#fff;border-radius:16px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cbar.on{display:flex}
+.cbar .t{flex:1;font-size:12px;line-height:1.25}.cbar .t b{font-size:15px;display:block}
+.cbar .pg{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:5px;overflow:hidden}.cbar .pg i{display:block;height:100%;background:var(--o);transition:width .4s}
+.cbar button{background:var(--o);color:#fff;font-weight:700;border-radius:12px;height:44px;padding:0 16px;white-space:nowrap}
+body.hascart .toast{bottom:136px}
+.ups{display:grid;gap:8px;text-align:left;margin:12px 0}
+.hb .sub{margin:0;font-size:13.5px;line-height:1.35;opacity:.92}
+.lead .alt{font-size:12.5px;opacity:.95}.lead .alt a{color:#fff;font-weight:700;text-decoration:underline}
+.mlist{display:grid;gap:6px}
+.mtot{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.mg{font-size:12.5px;color:var(--o);font-weight:600}
+/* задачі, рядок користі, хвостові картки */
+.cat small{display:block;color:var(--mut);font-weight:500;font-size:11px;margin-top:2px}
+.pc .bf,.bf{font-size:12px;line-height:1.3;color:var(--g);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rt{font-size:11.5px;color:var(--mut)}.rt b{color:#f5a400}
+.rq{font-size:11.5px;color:var(--mut);font-style:italic;line-height:1.3}
+.pc.tail{background:var(--ink);color:#fff;justify-content:center;align-items:flex-start;padding:16px;gap:4px;min-height:220px;font-size:14px;line-height:1.3}
+.pc.tail b{font-size:24px}.pc.tail span{color:#ffd23f;font-weight:700;margin-top:8px}
+.boxhead .pc.tail{background:#0a3d22}
+.pb .arr{display:block;font-size:12.5px;color:var(--ink);font-weight:500;line-height:1.25}
+.vids{grid-auto-columns:40%}
+.why .wt{background:#fff;border-radius:16px;overflow:hidden}
+.wr{display:grid;grid-template-columns:.75fr 1fr 1.25fr;gap:8px;padding:10px 12px;font-size:13px;line-height:1.3;border-top:1px solid var(--line);align-items:center}
+.wr:first-child{border-top:0}.wr.wh{font-weight:700;color:var(--mut);font-size:12px;background:var(--bg)}
+.wr>span:first-child{color:var(--mut);font-weight:600}.wr b{color:var(--g)}
+.lead.fin{background:var(--g)}
+.allc{margin:14px 0;height:56px;background:var(--ink)}
+.sugg{position:fixed;z-index:35;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:12px;display:none}
+.sugg.on{display:block}.sugg h4{margin:0 0 8px;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.sugg .chips{flex-wrap:wrap;margin-bottom:10px}
+.sugg .chip{height:34px;font-size:13.5px;display:inline-flex;align-items:center;background:var(--bg)}
+.clist{display:grid;gap:8px;max-height:58vh;overflow:auto}
+.ci{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px}
+.ci img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.ci>span{flex:1;line-height:1.25;font-size:14.5px}.ci small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.ci .cn{flex:none;text-align:right;font-weight:800;font-size:16px}
+/* каталог */
+.chead{margin-top:14px}.chead h1{font-size:24px;line-height:1.15;margin:6px 0 4px;font-weight:800}
+.chead p{margin:0;color:var(--mut);font-size:14px}
+.crumbs{font-size:13px;color:var(--mut)}.crumbs a{color:var(--g);font-weight:600}
+.cnav{position:sticky;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;margin:6px -14px 0}
+.cnav a{flex:none;height:38px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:19px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.cnav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cnav a i{font-style:normal;font-size:12px;opacity:.65}
+.csec .sh p b{color:var(--ink)}
+/* подписи блоков (режим прототипа) */
+.note{display:none}
+body.notes .note{display:inline-flex;gap:6px;align-items:flex-start;background:#2f3cff;color:#fff;font-size:11.5px;line-height:1.3;font-weight:600;border-radius:8px;padding:4px 8px;margin:10px 0 -4px;max-width:100%}
+body.notes .note b{background:#fff;color:#2f3cff;border-radius:5px;padding:0 5px;flex:none}
+@media (min-width:768px){
+ .rail{grid-auto-columns:30%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .trust,.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .prob{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+ body{padding-bottom:0;font-size:16px}
+ .wrap{padding:0 24px}
+ .bnav{display:none}.toast{bottom:20px}
+ .hrow{height:72px;gap:16px}.srow{display:none}
+ .dnav{display:flex;flex:1;gap:12px;align-items:center}
+ .dphone{display:block;font-size:13px;line-height:1.2;text-align:right}.dphone b{display:block;font-size:16px}
+ .hero{grid-template-columns:1.55fr 1fr;gap:16px}
+ .hb{padding:34px 36px;min-height:360px}.hb h1{font-size:48px}.hb .art{width:40%;max-width:330px;right:20px;bottom:-30px}
+ .deal{grid-template-columns:1fr;align-content:start}.deal .im{aspect-ratio:4/3}
+ .sh h2{font-size:28px}
+ .rail{grid-auto-columns:calc((100% - 50px)/6)}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ .grid.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .cats{justify-content:space-between}.cat{width:96px;font-size:13px}.cat .c{width:88px;height:88px}
+ .twoc{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+ .twoc>section{margin:14px 0}
+ .lead{grid-template-columns:1.2fr 1fr;align-items:center;padding:26px 30px}.lead h3{font-size:26px}
+ .fgrid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+ .revs{grid-auto-columns:calc((100% - 30px)/4)}
+ .seen .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.vids{grid-auto-columns:calc((100% - 50px)/6)}
+ .chead h1{font-size:36px}.cnav{margin:6px -24px 0;padding:8px 24px}
+ .wr{font-size:15px;padding:14px 20px}.allc{max-width:560px;margin:18px auto}.offer{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cbar{left:auto;right:24px;bottom:20px;width:400px}body.hascart .toast{bottom:20px}
+ .vids{grid-auto-columns:calc((100% - 40px)/5)}
+ .sh-in{border-radius:22px;align-self:center}
+}
+@media (prefers-reduced-motion:reduce){.promo .tk{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body data-page="home">
+
+<div class="promo" aria-label="Акции"><div class="tk" id="tk"></div></div>
+
+<header>
+ <div class="wrap">
+  <div class="hrow">
+   <button class="ib" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <a class="logo" href="#top">buyo<b>.</b></a>
+   <div class="dnav">
+    <button class="cbtn" data-cat><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Каталог</button>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="sq" placeholder="Например: орехокол"></label>
+   </div>
+   <span class="sp"></span>
+   <div class="dphone">Колл-центр 9:00–21:00<b>+998 78 113-87-90</b></div>
+   <button class="lang" aria-label="Язык: русский, переключить на узбекский"><b>RU</b> · <span style="color:var(--mut)">UZ</span></button>
+   <button class="ib" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+   <button class="ib" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="badge" id="cc">0</span></button>
+  </div>
+  <div class="srow">
+   <button class="cbtn" data-cat><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Каталог</button>
+   <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="sq" placeholder="Например: орехокол"></label>
+  </div>
+ </div>
+</header>
+
+<main class="wrap" id="top">
+
+<div class="note"><b>1</b>Герой: за 5 секунд понятно, что это за магазин (полезные товары для дома и подарки, доставка по Узбекистану, оплата после осмотра) + одна сезонная акция с реальным дедлайном + «Товар дня» с прямым заказом. Вместо слайдера</div>
+<section class="hero">
+ <div class="hb">
+  <div class="cta">
+   <div class="k">Новогодняя распродажа · до 31 декабря</div>
+   <h1>Скидки до <span class="big">−70%</span> на подарки и товары для дома</h1>
+   <p class="sub">Полезные товары с доставкой по всему Узбекистану</p>
+   <div class="cd" id="cdNY"></div>
+   <a class="btn w" href="#day">Выбрать со скидкой</a>
+  </div>
+  <img class="art" src="img/p0.jpg" alt="">
+ </div>
+ <div class="deal" id="hdeal"></div>
+</section>
+
+<div class="note"><b>2</b>«Вы смотрели»: только для тех, кто уже был на карточке из рекламы (история в браузере). Возвращает к товару в 1 тап. Новому посетителю блок не показывается</div>
+<section class="seen" id="seen"><h3>Вы недавно смотрели</h3><div class="row" id="seenr"></div></section>
+
+<div class="note"><b>3</b>Снятие страхов: 4 причины купить у нас. Первая — именная гарантия «Сначала посмотрите — потом платите»: снимает главный страх перед покупкой онлайн</div>
+<section class="trust">
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>Сначала посмотрите — потом платите</b>курьеру, наличными или картой</span></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span><b>Доставка 1–3 дня</b>по всему Узбекистану</span></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span><b>Возврат 14 дней</b>не подошло — вернём деньги</span></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><span><b>Колл-центр</b>ежедневно 9:00–21:00</span></div>
+</section>
+
+<div class="note"><b>4</b>Задачи вместо категорий (Jobs to be Done): покупают «убрать быстрее» и «подарок за 2 минуты», а не «Дом» и «Наборы». Кружок ведёт в свой раздел каталога, под ним — сколько там товаров</div>
+<section>
+ <div class="sh" style="margin-top:16px"><div><h2 style="font-size:19px">Что нужно сделать?</h2></div><a class="more" href="catalog.html">Весь каталог →</a></div>
+ <div class="cats" id="cats"></div>
+</section>
+
+<div class="note"><b>5</b>Механика среднего чека и весь оффер одним блоком: подарок, доставка, проверка, возврат. Прогресс реагирует на «+»; у подарка должна быть названа ценность</div>
+<section class="gift">
+ <h3>Соберите заказ — получите больше</h3>
+ <p>Подарок положим в коробку вместе с заказом, доставку оплатим мы</p>
+ <div class="bar"><i id="gbar"></i>
+  <div class="ms" style="left:0"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg><span>0 сум</span></div>
+  <div class="ms" style="left:50%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10 3 7.5 4 9 7 12 7s4.5-2 4.5-3S14 3 12 7"/></svg><span>Подарок<br>299 000</span></div>
+  <div class="ms" style="left:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/></svg><span>Доставка 0 сум<br>599 000</span></div>
+ </div>
+ <div class="gnote" id="gnote">Добавьте товаров на 299 000 сум — и тайный подарок ваш</div>
+ <div class="offer">
+  <div><b>Тайный подарок</b>от 299 000 · стоимостью до <span class="ph">[сумма]</span></div>
+  <div><b>Доставка 0 сум</b>от 599 000 по всему Узбекистану</div>
+  <div><b>Проверка до оплаты</b>откройте посылку при курьере</div>
+  <div><b>Возврат 14 дней</b>не подошло — вернём деньги</div>
+ </div>
+</section>
+
+
+<div class="note"><b>6</b>Товары дня: таймер честный, только если подборка и цены действительно меняются в 00:00. «Продано N%» — из склада. Под названием — строка пользы: человек покупает результат, а не предмет</div>
+<section class="flash" id="day">
+ <div class="sh"><div><h2>Товары дня</h2><p>Новая подборка каждый день в 00:00</p></div><span class="tmr" id="cdDay"></span></div>
+ <div class="rail" id="r-day"></div>
+</section>
+
+<div class="note"><b>7</b>Видео поднято наверх (AIDA: желание). Импульсный товар хотят, когда видят, как он работает. Раньше было 14-м блоком — до него доходило меньшинство</div>
+<section>
+ <div class="sh"><div><h2>Смотрите, как работает</h2><p>Короткие видео от покупателей</p></div></div>
+ <div class="rail vids" id="r-vid"></div>
+</section>
+
+<div class="note"><b>8</b>Хиты: место в рейтинге, оценка и строка из реального отзыва прямо в карточке — доказательство рядом с товаром, а не через 8 экранов</div>
+<section>
+ <div class="sh"><div><h2>Хиты продаж</h2><p>Топ недели по заказам</p></div><a class="more" href="catalog.html">Весь каталог →</a></div>
+ <div class="grid g6" id="g-hit"></div>
+</section>
+
+<div class="note"><b>9</b>Захват лида №1 — сразу после хитов, когда человек уже «прогрет»: номер за скидку, колл-центр сам подберёт и допродаст</div>
+<section class="lead">
+ <div><h3>Не знаете, что выбрать? Скидка −10% за номер</h3><p>Оператор позвонит, подберёт товары и закрепит скидку на первый заказ</p></div>
+ <form class="lf" style="display:grid;gap:8px">
+  <label class="tel"><span>+998</span><input inputmode="numeric" placeholder="90 123 45 67" aria-label="Телефон"></label>
+  <button class="btn">Получить скидку −10%</button>
+  <div class="alt">Позвоним один раз, без рассылок. Не любите звонки? <a href="#">Напишите в Telegram</a></div>
+ </form>
+</section>
+
+<div class="note"><b>10</b>«Было → стало»: проблема, результат и цена. Продаём решение задачи, а не категорию товаров</div>
+<section>
+ <div class="sh"><div><h2>Решаем бытовые проблемы</h2><p>Было → стало. Нажмите, чтобы заказать</p></div></div>
+ <div class="prob" id="prob"></div>
+</section>
+
+<div class="note"><b>11</b>Боксы: выгоднее, чем по одному, и сразу пробивают порог доставки. Последняя карточка — переход в раздел с числом товаров</div>
+<section class="boxhead">
+ <div class="sh"><div><h2>Боксы — выгоднее вместе</h2><p>Любой бокс — и доставка бесплатно</p></div><a class="more" style="color:#ffd23f" href="catalog.html#boxes" id="boxL">Все боксы</a></div>
+ <div class="rail box" id="r-box"></div>
+</section>
+
+<div class="note"><b>12</b>Подарки по ситуации: кому и сколько потратить, плюс «Коллеге, учителю» — реальная задача перед Новым годом. Меняется по сезону</div>
+<section>
+ <div class="sh"><div><h2>Подарки на Новый год</h2><p>Упакуем и доставим до праздника</p></div><a class="more" href="catalog.html#podarki" id="giftL">Все подарки</a></div>
+ <div class="chips" id="gchips"></div>
+ <div class="grid" id="g-gift"></div>
+</section>
+
+<div class="note"><b>13</b>Зима: «Заканчивается» и «осталось N шт» — только со склада. Последняя карточка ведёт в разделы «Тёплая обувь» и «Тепло зимой»</div>
+<section>
+ <div class="sh"><div><h2>Зима: тепло со скидкой</h2><p>Обувь, шапки, перчатки, пижамы</p></div><a class="more" href="catalog.html#obuv" id="winL">Вся зима</a></div>
+ <div class="grid" id="g-win"></div>
+</section>
+
+<div class="note"><b>14</b>Полка «до 99 000»: дешёвый вход для холодного трафика и добивка корзины до подарка</div>
+<section>
+ <div class="sh"><div><h2>Всё до 99 000 сум</h2><p>Добавьте к заказу — и подарок ваш</p></div></div>
+ <div class="grid g4" id="g-cheap"></div>
+</section>
+
+<div class="note"><b>15</b>Отзывы с фото и сводный рейтинг. Пунктиром — данные, которые нужно подставить из реальной базы</div>
+<section>
+ <div class="sh"><div><h2>Что говорят покупатели</h2></div><a class="more" href="#">Все отзывы</a></div>
+ <div class="rail revs" id="r-rev"></div>
+</section>
+
+<div class="note"><b>16</b>«Почему у нас, а не на базаре»: в Jobs to be Done главный тормоз — привычка покупать по-старому. Сравниваем способ покупки, а не цены</div>
+<section class="why">
+ <div class="sh"><div><h2>Почему заказывают у нас</h2><p>а не едут за этим на базар</p></div></div>
+ <div class="wt">
+  <div class="wr wh"><span></span><span>На базаре</span><b>В BUYO</b></div>
+  <div class="wr"><span>Дорога</span><span>Ехать и искать по рядам</span><b>Курьер до двери за 1–3 дня</b></div>
+  <div class="wr"><span>Проверка</span><span>Смотрите на месте</span><b>Тоже на месте — до оплаты</b></div>
+  <div class="wr"><span>Возврат</span><span>Как договоритесь</span><b>14 дней, деньги назад</b></div>
+  <div class="wr"><span>Выбор</span><span>Сами по рядам</span><b>Оператор подскажет и подберёт</b></div>
+ </div>
+</section>
+
+<div class="note"><b>17</b>Как заказать: 4 шага, акцент «платите только при получении» и звонок оператора — убирает страх перед лидом</div>
+<section>
+ <div class="sh"><div><h2>Как сделать заказ</h2></div></div>
+ <div class="steps">
+  <div class="step"><i>1</i><b>Оставьте номер</b>в карточке товара — без регистрации</div>
+  <div class="step"><i>2</i><b>Звонок оператора</b>подтвердим заказ и адрес</div>
+  <div class="step"><i>3</i><b>Доставка 1–3 дня</b>курьер привезёт до двери</div>
+  <div class="step"><i>4</i><b>Оплата при получении</b>сначала смотрите, потом платите</div>
+ </div>
+</section>
+
+<div class="note"><b>18</b>FAQ — снимает последние вопросы</div>
+<section>
+ <div class="sh"><div><h2>Частые вопросы</h2></div></div>
+ <details><summary>Нужно ли платить заранее?</summary><p>Нет. Оплата при получении — наличными или картой курьеру.</p></details>
+ <details><summary>Сколько стоит доставка?</summary><p>При заказе от 599 000 сум — бесплатно. Сумма для меньших заказов — <span class="ph">[тариф доставки]</span>.</p></details>
+ <details><summary>Что, если товар не подойдёт?</summary><p>Вернём деньги в течение 14 дней — позвоните в колл-центр.</p></details>
+ <details><summary>Как отследить заказ?</summary><p>Оператор пришлёт номер отправления в SMS или Telegram.</p></details>
+</section>
+
+<div class="note"><b>19</b>Финал страницы — действие, а не подвал (AIDA: действие). Лид №2 для тех, кто долистал и не выбрал, и большой вход в каталог</div>
+<section class="lead fin">
+ <div><h3>Не нашли нужное? Подберём за вас</h3><p>Оставьте номер — оператор спросит, что нужно, и предложит варианты со скидкой −10%</p></div>
+ <form class="lf" style="display:grid;gap:8px">
+  <label class="tel"><span>+998</span><input inputmode="numeric" placeholder="90 123 45 67" aria-label="Телефон"></label>
+  <button class="btn">Подобрать товар</button>
+ </form>
+</section>
+<a class="btn allc" href="catalog.html"><span>Весь каталог: <span class="allN"></span> товаров →</span></a>
+<section class="tg">
+ <div style="flex:1"><h3>Скидки дня в Telegram</h3><p>Новые товары и цены раньше всех</p></div>
+ <a href="https://t.me/buyouzb">Подписаться</a>
+</section>
+</main>
+
+<footer>
+ <div class="wrap fgrid">
+  <div>
+   <div class="logo" style="color:#fff">buyo<b>.</b></div>
+   <p style="margin:8px 0 10px">Доставим за 1–3 дня по Узбекистану — оплата при получении</p>
+   <div style="color:#fff;font-weight:700">+998 78 113-87-90<br>+998 55 588-88-55</div>
+   <div class="cb"><button>Перезвоните мне</button><button>Telegram-бот</button></div>
+  </div>
+  <div><h4>Покупателям</h4><ul><li>Каталог</li><li>Хиты продаж</li><li>Боксы</li><li>Как заказать</li></ul></div>
+  <div><h4>Компания</h4><ul><li>О нас</li><li>Контакты</li><li>Партнёрская программа</li><li>Возврат</li></ul></div>
+  <div><h4>Оплата</h4><div class="pays"><span>Наличные</span><span>Uzcard</span><span>Humo</span><span>Click</span><span>Payme</span></div><p style="font-size:12.5px;margin:12px 0 0">© 2026 BUYO</p></div>
+ </div>
+</footer>
+
+<nav class="bnav" aria-label="Навигация">
+ <a class="on bhome" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v9H4z"/></svg>Главная</a>
+ <a href="catalog.html" data-cat class="bcat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Каталог</a>
+ <a class="call" href="#"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></a>
+ <a href="#day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Акции</a>
+ <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>Корзина<span class="badge" id="cc2" style="right:18px">0</span></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="sugg" id="sugg"></div>
+<div class="sheet" id="csheet" role="dialog" aria-modal="true" aria-label="Каталог">
+ <div class="sh-in">
+  <button class="x" aria-label="Закрыть" id="cx">✕</button>
+  <h3>Что нужно сделать?</h3>
+  <div class="clist" id="clist"></div>
+  <a class="btn" href="catalog.html" data-cj><span>Весь каталог · <span id="callN"></span> товаров</span></a>
+ </div>
+</div>
+<div class="toastc" id="toastc"></div>
+<div class="cbar" id="cbar" role="region" aria-label="Корзина"><div class="t"><b id="cbs">0 сум</b><span id="cbn"></span><div class="pg"><i id="cbp"></i></div></div><button id="cbgo">Оформить</button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Оформление заказа">
+ <div class="sh-in">
+  <button class="x" aria-label="Закрыть" id="sx">✕</button>
+  <div id="sform" style="display:grid;gap:12px">
+   <h3>Вы почти у цели</h3>
+   <div class="mlist" id="smini"></div>
+   <div class="mtot"><span>Итого</span><span id="stot"></span></div>
+   <div class="mg" id="sg"></div>
+   <small>Оставьте номер — оператор перезвонит, подтвердит заказ. Оплата при получении</small>
+   <label class="tel" style="border:1.5px solid var(--line)"><span>+998</span><input id="sphone" inputmode="numeric" placeholder="90 123 45 67" aria-label="Телефон"></label>
+   <div class="err" id="serr">Введите номер полностью: 9 цифр</div>
+   <button class="btn o" id="sgo">Оформить заказ</button>
+   <button class="btn w" style="border:1px solid var(--line)" id="smore">Продолжить покупки</button>
+   <small>Отправляя номер, вы соглашаетесь с обработкой данных</small>
+  </div>
+  <div class="done" id="sdone"><h3>Заявка <span class="ph">№ 10482</span> принята</h3><p style="color:var(--mut);margin:6px 0 0">Оператор позвонит в течение <span class="ph">15 минут</span> (9:00–21:00) и подтвердит адрес. Платить — только курьеру.</p><div style="font-weight:700;margin-top:14px;text-align:left">Добавить в эту же посылку — без новой заявки</div><div class="ups" id="ups"></div><button class="btn" id="sok">Готово</button></div>
+ </div>
+</div>
+
+<script>
+{
+const P = {"0": {"n": "Ёлочка новогодняя", "p": 399000, "o": 798000, "d": "-50%", "s": "В наличии", "b": "Новогодний декор для стола и полки"}, "1": {"n": "Перчатки флисовые женские с пряжкой", "p": 149000, "o": 339000, "d": "-56%", "s": "В наличии", "b": "Мягкий флис, руки в тепле"}, "2": {"n": "Носочки вязаные 5 пар", "p": 139000, "o": 309000, "d": "-55%", "s": "Заканчивается", "b": "Пять пар на всю зиму"}, "3": {"n": "Домашние меховые чулки", "p": 149000, "o": 298000, "d": "-50%", "s": "В наличии", "b": "Тепло ногам дома"}, "4": {"n": "Теплый топ набор 2 шт.", "p": 135000, "o": 270000, "d": "-50%", "s": "В наличии", "b": "Тёплый слой под одежду"}, "5": {"n": "Зимние водонепроницаемые перчатки", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Не промокают в снег"}, "6": {"n": "Зимняя шапка 2 в 1 с мехом женская", "p": 155000, "o": 282000, "d": "-45%", "s": "В наличии", "b": "Тепло голове в мороз"}, "7": {"n": "Женские флисовые брюки Ravelle", "p": 149000, "o": 271000, "d": "-45%", "s": "В наличии", "b": "Флис внутри — тепло без поддёвы"}, "8": {"n": "Мужские ботинки", "p": 295000, "o": 922000, "d": "-68%", "s": "В наличии", "b": "Тёплые ботинки на зиму"}, "9": {"n": "Мужская зимне-весенняя обувь с гибкой подошвой", "p": 275000, "o": 550000, "d": "-50%", "s": "В наличии", "b": "Гибкая подошва — удобно весь день"}, "10": {"n": "Карандаш для отбеливания зубов Dazzling White", "p": 149000, "o": 332000, "d": "-55%", "s": "В наличии", "b": "Белее улыбка — дома, без визита"}, "11": {"n": "Антивозрастной крем с пептидами и коллагеном", "p": 149000, "o": 298000, "d": "-50%", "s": "В наличии", "b": "Уход за кожей против морщин"}, "12": {"n": "Керамическое ремонтное средство для восстановления поверхностей", "p": 129000, "o": 430000, "d": "-70%", "s": "В наличии", "b": "Скрывает сколы и царапины"}, "13": {"n": "Распылитель масла", "p": 179000, "o": 597000, "d": "-70%", "s": "В наличии", "b": "Меньше масла, ровный слой"}, "14": {"n": "Отбеливающий очиститель посуды", "p": 125000, "o": 417000, "d": "-70%", "s": "В наличии", "b": "Отмывает нагар без усилий"}, "15": {"n": "Маскирующая пудра для головы", "p": 149000, "o": 298000, "d": "-50%", "s": "В наличии", "b": "Скрывает редкие волосы"}, "16": {"n": "Ночной крем от целлюлита", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Уход за кожей, пока вы спите"}, "17": {"n": "Пакеты для морозильной камеры", "p": 129000, "o": 258000, "d": "-50%", "s": "В наличии", "b": "Порядок в морозилке"}, "18": {"n": "Ультразвуковой отпугиватель вредителей для дома", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Против мышей и насекомых, без химии"}, "19": {"n": "Механические наколенники 2шт.", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Поддержка коленей"}, "20": {"n": "Чехол для мебели", "p": 249000, "o": 498000, "d": "-50%", "s": "В наличии", "b": "Защищает диван от пятен"}, "21": {"n": "Кухонный набор 3 в 1", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Три помощника для кухни"}, "22": {"n": "Высокоточные весы-ложка", "p": 159000, "o": 530000, "d": "-70%", "s": "В наличии", "b": "Точный вес прямо в ложке"}, "23": {"n": "Очиститель раковин и стока 2шт", "p": 125000, "o": 379000, "d": "-67%", "s": "В наличии", "b": "Убирает засор без сантехника"}, "24": {"n": "Термокружка-мешалка", "p": 149000, "o": 426000, "d": "-65%", "s": "В наличии", "b": "Размешивает сама"}, "25": {"n": "Ультра-впитывающие полотенца 4шт", "p": 249000, "o": 623000, "d": "-60%", "s": "В наличии", "b": "Быстро впитывают влагу"}, "26": {"n": "Треугольная швабра с поворотом на 360 градусов", "p": 165000, "o": 375000, "d": "-56%", "s": "В наличии", "b": "Достаёт до углов и под мебель"}, "27": {"n": "Водонепроницаемая клейкая лента", "p": 125000, "o": 278000, "d": "-55%", "s": "В наличии", "b": "Заклеит протечку"}, "28": {"n": "Вешалка с антискользящим покрытием", "p": 210000, "o": 447000, "d": "-53%", "s": "В наличии", "b": "Одежда не соскальзывает"}, "29": {"n": "Мужской набор", "p": 199000, "o": 586000, "d": "-66%", "s": "В наличии", "b": "Готовый подарок мужчине"}, "30": {"n": "Накладки для увеличения роста", "p": 149000, "o": 403000, "d": "-63%", "s": "В наличии", "b": "Плюс к росту незаметно"}, "31": {"n": "Самонагревающиеся наколенники", "p": 135000, "o": 365000, "d": "-63%", "s": "В наличии", "b": "Тепло и поддержка коленям"}, "32": {"n": "Орехокол", "p": 155000, "o": 419000, "d": "-63%", "s": "В наличии", "b": "Колет без осколков"}, "33": {"n": "Набор \"Глубокое очищение и уход\"", "p": 199000, "o": 498000, "d": "-60%", "s": "В наличии", "b": "Уход за кожей в одном наборе"}, "34": {"n": "Наклейки от пота", "p": 125000, "o": 278000, "d": "-55%", "s": "В наличии", "b": "Без пятен пота на одежде"}, "35": {"n": "Мужские духи с феромонами Lure", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Мужской аромат"}, "36": {"n": "Волшебный набор для творчества", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Занятие для ребёнка"}, "37": {"n": "Защитная пленка на стены", "p": 125000, "o": 250000, "d": "-50%", "s": "В наличии", "b": "Обновит стену без ремонта"}, "38": {"n": "Полирующий воск для дерева Beeswax", "p": 145000, "o": 290000, "d": "-50%", "s": "В наличии", "b": "Блеск и защита мебели"}, "39": {"n": "Набор для удобства на кухне 4в1", "p": 149000, "o": 596000, "d": "-75%", "s": "В наличии", "b": "Четыре вещи для кухни сразу"}, "40": {"n": "Готовый набор для дачи", "p": 175000, "o": 438000, "d": "-60%", "s": "В наличии", "b": "Полив, обрезка и сумка в одном наборе"}, "41": {"n": "Набор сияния и восстановления волос и кожи", "p": 199000, "o": 424000, "d": "-53%", "s": "В наличии", "b": "Уход за волосами и кожей"}, "42": {"n": "Набор лифтинг и омоложение", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Уход для упругой кожи"}, "43": {"n": "Секатор садовый универсальный", "p": 135000, "o": 540000, "d": "-75%", "s": "В наличии", "b": "Обрезка веток без усилий"}, "44": {"n": "Набор для автомобиля", "p": 199000, "o": 443000, "d": "-55%", "s": "В наличии", "b": "Всё нужное в машину"}, "45": {"n": "Набор для дома Light (вешалка + коробка для обуви + очиститель стока)", "p": 125000, "o": 500000, "d": "-75%", "s": "В наличии", "b": "Порядок в шкафу и чистый сток"}, "46": {"n": "Штора для окон Blackout", "p": 125000, "o": 278000, "d": "-55%", "s": "В наличии", "b": "Темно днём — спокойный сон"}, "47": {"n": "Жемчужный набор украшений 3в1", "p": 125000, "o": 358000, "d": "-65%", "s": "В наличии", "b": "Готовый подарок для неё"}, "48": {"n": "Ледоступы", "p": 149000, "o": 373000, "d": "-60%", "s": "В наличии", "b": "Не скользко на льду"}, "49": {"n": "Кулон \"Angel\" в коробке", "p": 99000, "o": 236000, "d": "-58%", "s": "В наличии", "b": "Подарок уже в коробке"}, "50": {"n": "Теплая блуза-майка с кружевом", "p": 125000, "o": 291000, "d": "-57%", "s": "В наличии", "b": "Тёплый слой под одежду"}, "51": {"n": "Термоноски мужские Camel", "p": 139000, "o": 309000, "d": "-55%", "s": "В наличии", "b": "Ноги в тепле"}, "52": {"n": "Компрессионные теплосберегающие чулки", "p": 99000, "o": 198000, "d": "-50%", "s": "В наличии", "b": "Держат тепло"}, "53": {"n": "Набор женских украшений (кольцо, колье и часы)", "p": 75000, "o": 150000, "d": "-50%", "s": "В наличии", "b": "Три украшения в наборе"}, "54": {"n": "Перчатки противоскользящие и морозостойкие", "p": 159000, "o": 318000, "d": "-50%", "s": "В наличии", "b": "Не скользят и не мёрзнут"}, "55": {"n": "Повязка на голову из кроличьего меха", "p": 135000, "o": 270000, "d": "-50%", "s": "В наличии", "b": "Уши в тепле"}, "56": {"n": "Ветрозащитные термоперчатки", "p": 85000, "o": 107000, "d": "-20%", "s": "В наличии", "b": "Не продувает ветром"}, "57": {"n": "Женская зимняя вязаная шапка-шарф", "p": 195000, "o": 650000, "d": "-70%", "s": "Заканчивается", "b": "Шапка и шарф в одном"}, "58": {"n": "Балаклава флисовая мужская", "p": 199000, "o": 664000, "d": "-70%", "s": "В наличии", "b": "Лицо и шея в тепле"}, "59": {"n": "Тапочки \"Авокадо\"", "p": 149000, "o": 373000, "d": "-60%", "s": "В наличии", "b": "Тёплые тапочки для дома"}, "60": {"n": "Женские зимние ботинки \"Furry\" + перчатки флисовые женские в подарок", "p": 295000, "o": 687000, "d": "-57%", "s": "Заканчивается", "b": "Перчатки в подарок"}, "61": {"n": "Утолщенные чулки женские 5 шт", "p": 195000, "o": 390000, "d": "-50%", "s": "В наличии", "b": "Пять пар тёплых чулок"}, "62": {"n": "Женские угги \"Orange\"", "p": 299000, "o": 598000, "d": "-50%", "s": "В наличии", "b": "Мягкие и тёплые"}, "63": {"n": "Уютный зимний флисовый пижамный комплект", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Тепло дома и во сне"}, "64": {"n": "Тёплые женские ортопедические ботинки", "p": 299000, "o": 598000, "d": "-50%", "s": "Заканчивается", "b": "Тёплые и удобные для стопы"}, "65": {"n": "Романтическая роза в подарочной коробке с украшениями", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Подарок в коробке с украшениями"}, "66": {"n": "Набор «Все для идеального образа»", "p": 199000, "o": 398000, "d": "-50%", "s": "В наличии", "b": "Всё для ухода в одном наборе"}, "67": {"n": "Элегантный женский шарф-утеплитель для шеи 3 шт.", "p": 185000, "o": 299000, "d": "-38%", "s": "В наличии", "b": "Три шарфа для шеи"}, "68": {"n": "Женские утепленные боты", "p": 299000, "o": 460000, "d": "-35%", "s": "В наличии", "b": "Тёплые зимние боты"}, "69": {"n": "Вязаная шапка с шарфом 2в1", "p": 185000, "o": 265000, "d": "-30%", "s": "В наличии", "b": "Комплект на зиму"}, "70": {"n": "Женская обувь ArcticEdge", "p": 320000, "o": 427000, "d": "-25%", "s": "Заканчивается", "b": "Тёплая обувь на зиму"}, "71": {"n": "Женские стёганые зимние ботинки", "p": 350000, "o": 467000, "d": "-25%", "s": "В наличии", "b": "Тёплые стёганые"}, "72": {"n": "Замшевые зимние сапожки Envity", "p": 285000, "o": 380000, "d": "-25%", "s": "Заканчивается", "b": "Замша, тепло зимой"}, "73": {"n": "Elaslim – женские колготки", "p": 165000, "o": 220000, "d": "-25%", "s": "В наличии", "b": "Тёплые колготки"}, "74": {"n": "Спортивные штаны из флиса", "p": 175000, "o": 219000, "d": "-20%", "s": "В наличии", "b": "Флис — тепло и удобно"}, "75": {"n": "Lixun тёплые кроссовки", "p": 240000, "o": 300000, "d": "-20%", "s": "В наличии", "b": "Кроссовки на зиму"}, "76": {"n": "AlpineValor – мужские ботинки", "p": 350000, "o": 438000, "d": "-20%", "s": "Заканчивается", "b": "Мужские зимние ботинки"}, "77": {"n": "Urbantimber – тёплые сапоги", "p": 385000, "o": 482000, "d": "-20%", "s": "Заканчивается", "b": "Тёплые сапоги"}, "78": {"n": "Тёплые женские ботиночки", "p": 349000, "o": 411000, "d": "-15%", "s": "В наличии", "b": "Тепло и легко"}, "79": {"n": "Extraordal Plus — бархатная женская шапка", "p": 180000, "o": 212000, "d": "-15%", "s": "В наличии", "b": "Бархатная и тёплая"}, "80": {"n": "Утеплённые сабо обувь", "p": 285000, "o": 336000, "d": "-15%", "s": "Заканчивается", "b": "Тёплые, легко надеть"}, "81": {"n": "Зимние термосапожки", "p": 340000, "o": 400000, "d": "-15%", "s": "В наличии", "b": "Ноги в тепле в мороз"}, "82": {"n": "Meris — Тёплая вязаная шапка", "p": 185000, "o": 206000, "d": "-10%", "s": "В наличии", "b": "Тёплая вязаная"}, "83": {"n": "Плюшевая пижама женская", "p": 299000, "o": 809000, "d": "-63%", "s": "Заканчивается", "b": "Мягкая и тёплая"}, "84": {"n": "Эспандер для ягодиц с комплектом резинок", "p": 125000, "o": 313000, "d": "-60%", "s": "В наличии", "b": "Тренировки дома"}, "85": {"n": "Мужская флисовая кофта", "p": 249000, "o": 623000, "d": "-60%", "s": "В наличии", "b": "Тёплая флисовая кофта"}, "86": {"n": "Тёплые тапки", "p": 185000, "o": 412000, "d": "-55%", "s": "В наличии", "b": "Тепло ногам дома"}};
+const J = [{"id": "obuv", "t": "Тёплая обувь", "s": "Ноги в тепле и не скользко", "img": 62, "items": [62, 8, 9, 60, 64, 68, 70, 71, 72, 75, 76, 77, 78, 80, 81, 48, 59, 86]}, {"id": "teplo", "t": "Тепло зимой", "s": "Шапки, перчатки, одежда на мороз", "img": 63, "items": [6, 1, 2, 3, 4, 5, 7, 50, 51, 52, 54, 55, 56, 57, 58, 61, 63, 67, 69, 73, 74, 79, 82, 83, 85]}, {"id": "podarki", "t": "Подарок за 2 минуты", "s": "Готово к вручению, в коробке", "img": 65, "items": [65, 47, 49, 53, 29, 0, 36, 44, 33, 66, 35]}, {"id": "boxes", "t": "Боксы", "s": "Несколько вещей дешевле, чем по одной", "img": 39, "items": [39, 45, 44, 40, 33, 29, 41, 42, 66, 21]}, {"id": "kuhnya", "t": "Готовить проще", "s": "Быстрее, чище, без лишней посуды", "img": 13, "items": [13, 22, 32, 24, 21, 39, 17]}, {"id": "uborka", "t": "Убрать быстрее", "s": "Отмыть, прочистить, без мастера", "img": 26, "items": [14, 23, 26, 12, 25, 38, 45, 27]}, {"id": "dom", "t": "Уют дома", "s": "Порядок и защита без ремонта", "img": 46, "items": [46, 37, 20, 28, 18, 0, 17]}, {"id": "krasota", "t": "Красота и уход", "s": "Уход дома, без салона", "img": 11, "items": [10, 11, 15, 16, 33, 41, 42, 66, 35]}, {"id": "zdorovie", "t": "Здоровье и тело", "s": "Колени, спина, осанка, тренировки", "img": 31, "items": [31, 19, 30, 34, 84, 52]}, {"id": "avto", "t": "Машина и дача", "s": "Всё нужное в багажник и на участок", "img": 44, "items": [44, 40, 43]}];
+const PAGE = document.body.dataset.page || 'home';
+const fmt = n => n.toLocaleString('ru-RU').replace(/\s/g,' ') + ' сум';
+const fmtH = n => n.toLocaleString('ru-RU').replace(/\s/g,' ') + '<span class="cur"> сум</span>';
+const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const word = (n, f = ['товар','товара','товаров']) => n % 10 === 1 && n % 100 !== 11 ? f[0] : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? f[1] : f[2];
+const ALL = Object.keys(P).length;
+const SHORT = {podarki:'Подарок за 2 мин', krasota:'Красота', zdorovie:'Здоровье'};
+const jmin = j => Math.min(...j.items.map(i => P[i].p));
+for (const e of document.querySelectorAll('.allN')) e.textContent = ALL;
+
+// картка товару: назва + рядок користі (Jobs to be Done)
+const card = (id, o = {}) => { const p = P[id]; if (!p) return '';
+ return `<div class="pc"><a class="im" href="#" data-buy="${id}"><img src="img/p${id}.jpg" alt="" loading="${o.lazy ? 'lazy' : 'eager'}">${p.d ? `<span class="dsc">${esc(p.d)}</span>` : ''}${o.rank ? `<span class="rk">#${o.rank}</span>` : ''}${p.s === 'Заканчивается' ? '<span class="tag">Заканчивается</span>' : (o.left ? `<span class="tag ph">Осталось ${o.left} шт</span>` : '')}</a>
+ <div class="bd"><a class="nm" href="#" data-buy="${id}">${esc(p.n)}</a>${p.b ? `<span class="bf">${esc(p.b)}</span>` : ''}${o.sold ? `<div class="sold"><i style="width:${o.sold}%"></i></div><span class="sl ph">Продано ${o.sold}%</span>` : ''}${o.buys ? `<span class="rt"><b>★</b> <span class="ph">4,8 · купили ${o.buys}</span></span>` : ''}${o.quote ? `<span class="rq">«${esc(o.quote)}»</span>` : ''}${o.save ? `<span class="save">Выгода ${fmt(p.o - p.p)}</span>` : ''}
+ <div class="pr"><div><div class="np">${fmtH(p.p)}</div>${p.o ? `<div class="op">${fmt(p.o)}</div>` : ''}</div><button class="add" data-add="${id}" aria-label="В корзину">${plus}</button></div></div></div>`; };
+const tail = (href, n, t) => `<a class="pc tail" href="${href}"><b>Ещё ${n}</b>${t}<span>Смотреть →</span></a>`;
+const sc = (id, btn) => `<div class="sc"><img src="img/p${id}.jpg" alt=""><span class="tx"><b>${esc(P[id].n)}</b><span class="np">${fmt(P[id].p)}</span></span>${btn}</div>`;
+
+// промо-полоса
+const pm = ['Тайный подарок к заказу от 299 000 сум','Бесплатная доставка от 599 000 сум','Оплата при получении — наличными или картой','Возврат 14 дней'];
+$('tk').innerHTML = [...pm, ...pm].map(t => `<span>● ${t}</span>`).join('');
+
+// шторка каталогу: задачі з фото, числом і ціною «від»
+$('clist').innerHTML = J.map(j => `<a class="ci" href="catalog.html#${j.id}" data-cj><img src="img/p${j.img}.jpg" alt=""><span><b>${esc(j.t)}</b><small>${esc(j.s)}</small></span><span class="cn">${j.items.length}<small>от ${fmt(jmin(j))}</small></span></a>`).join('');
+$('callN').textContent = ALL;
+
+// підказки пошуку: запити-задачі і розділи
+const Q = [['подарок маме','podarki'],['от нагара','uborka'],['засор в раковине','uborka'],['для машины зимой','avto'],['тёплая обувь','obuv'],['уход за кожей','krasota'],['готовить без масла','kuhnya']];
+$('sugg').innerHTML = `<h4>Часто ищут</h4><div class="chips">${Q.map(([q, j]) => `<a class="chip" href="catalog.html#${j}">${q}</a>`).join('')}</div><h4>Разделы</h4><div class="chips">${J.slice(0, 6).map(j => `<a class="chip" href="catalog.html#${j.id}">${esc(j.t)} · ${j.items.length}</a>`).join('')}</div>`;
+const sg = $('sugg');
+for (const q of document.querySelectorAll('.sq')) {
+ q.addEventListener('focus', () => { const r = q.closest('.search').getBoundingClientRect(); const w = Math.min(Math.max(r.width, 380), innerWidth - 16); sg.style.top = r.bottom + 6 + 'px'; sg.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; sg.style.width = w + 'px'; sg.classList.add('on'); });
+ q.addEventListener('blur', () => setTimeout(() => sg.classList.remove('on'), 150));
+}
+sg.addEventListener('mousedown', e => e.preventDefault());
+
+// кошик: прогрес подарунка, мінікошик, шторка заявки
+const cart = [];
+const total = () => cart.reduce((t, i) => t + P[i].p, 0);
+const goal = s => s >= 599000 ? 'Подарок и бесплатная доставка ваши!' : s >= 299000 ? `Подарок ваш! До бесплатной доставки ещё ${fmt(599000 - s)}` : s ? `Ещё ${fmt(299000 - s)} — и тайный подарок ваш` : 'Добавьте товаров на 299 000 сум — и тайный подарок ваш';
+const upd = () => { const s = total(), n = cart.length, w = Math.min(100, s / 599000 * 100) + '%';
+ $('cc').textContent = $('cc2').textContent = n;
+ if ($('gbar')) { $('gbar').style.width = w; $('gnote').textContent = goal(s); }
+ $('cbp').style.width = w; $('cbs').textContent = `${n} ${word(n)} · ${fmt(s)}`; $('cbn').textContent = goal(s);
+ $('cbar').classList.toggle('on', n > 0); document.body.classList.toggle('hascart', n > 0); };
+const tc = t => { const e = $('toastc'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2600); };
+const fill = () => { const s = total(), u = [...new Set(cart)];
+ $('smini').innerHTML = u.slice(0, 3).map(i => { const q = cart.filter(x => x === i).length;
+  return `<div class="mini"><img src="img/p${i}.jpg" alt=""><span style="flex:1;font-size:13.5px"><b>${esc(P[i].n)}</b>${q > 1 ? ` × ${q}` : ''}<br><span class="np" style="font-size:15px">${fmt(P[i].p * q)}</span></span></div>`; }).join('') + (u.length > 3 ? `<small>и ещё ${u.length - 3} ${word(u.length - 3)}</small>` : '');
+ $('stot').textContent = fmt(s); $('sg').textContent = goal(s); };
+const open = id => { if (id != null && !cart.includes(id)) { cart.push(id); upd(); }
+ fill(); $('toastc').style.display = 'none'; $('sform').style.display = 'grid'; $('sdone').style.display = 'none'; $('serr').style.display = 'none'; $('sheet').classList.add('on'); };
+const close = () => { $('sheet').classList.remove('on'); $('csheet').classList.remove('on'); };
+
+document.addEventListener('click', e => {
+ const t = e.target;
+ const a = t.closest('[data-add]'), b = t.closest('[data-buy]'), g = t.closest('[data-g]'), u = t.closest('[data-up]'), c = t.closest('[data-cat]'), cj = t.closest('[data-cj]');
+ if (u) { e.preventDefault(); const id = +u.dataset.up; if (u.classList.toggle('ok')) { cart.push(id); u.textContent = '✓ В посылке'; } else { cart.splice(cart.lastIndexOf(id), 1); u.textContent = '+ Добавить'; } upd(); return; }
+ if (a) { e.preventDefault(); const id = +a.dataset.add; cart.push(id); a.classList.add('ok'); upd(); tc('Добавлено. ' + goal(total())); return; }
+ if (b) { e.preventDefault(); open(+b.dataset.buy); return; }
+ if (c) { e.preventDefault(); $('csheet').classList.add('on'); return; }
+ if (cj) { close(); return; }
+ if (g && typeof showG === 'function') { showG(g.dataset.g); return; }
+});
+$('cbgo').onclick = () => open(null);
+$('sx').onclick = close; $('smore').onclick = close; $('cx').onclick = close;
+for (const s of [$('sheet'), $('csheet')]) s.onclick = e => { if (e.target === s) close(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+$('sgo').onclick = () => { const v = $('sphone').value.replace(/\D/g, ''); if (v.length !== 9) { $('serr').style.display = 'block'; return; }
+ $('ups').innerHTML = [53,56,49].filter(i => !cart.includes(i)).map(i => sc(i, `<button class="g" data-up="${i}">+ Добавить</button>`)).join('');
+ $('sform').style.display = 'none'; $('sdone').style.display = 'block'; };
+$('sok').onclick = close;
+for (const f of document.querySelectorAll('.lf')) f.onsubmit = e => { e.preventDefault(); const v = f.querySelector('input').value.replace(/\D/g, ''); tc(v.length === 9 ? 'Готово: скидка −10% закреплена, оператор позвонит' : 'Введите номер: 9 цифр'); };
+
+// ротація прикладів у пошуку
+const S = ['подарок маме','от нагара','орехокол','тёплая обувь','швабра 360'];
+let si = 0; setInterval(() => { for (const q of document.querySelectorAll('.sq')) q.placeholder = 'Например: ' + S[si % S.length]; si++; }, 2500);
+const pad = n => String(n).padStart(2, '0');
+const jb = id => J.find(j => j.id === id);
+
+if (PAGE === 'home') {
+ // герой: товар дня
+ const D = 13;
+ $('hdeal').innerHTML = `<a class="im" href="#" data-buy="${D}"><img src="img/p${D}.jpg" alt=""><span class="dsc">${P[D].d}</span></a>
+  <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">Товар дня</span><h3>${esc(P[D].n)} — 2 шт + кисть в подарок</h3>
+  <div class="bf" style="font-size:13px">${esc(P[D].b)}</div>
+  <div><span class="np">${fmt(P[D].p)}</span> <span class="op">${fmt(P[D].o)}</span></div>
+  <div class="sold"><i style="width:82%"></i></div><span class="sl ph">Осталось 18 шт по этой цене</span>
+  <button class="btn o" data-buy="${D}" style="margin-top:auto">Заказать — оплата при получении</button></div>`;
+
+ // задачі-кружки
+ $('cats').innerHTML = J.map(j => `<a class="cat" href="catalog.html#${j.id}"><div class="c"><img src="img/p${j.img}.jpg" alt=""></div>${esc(SHORT[j.id] || j.t)}<small>${j.items.length} ${word(j.items.length)}</small></a>`).join('');
+
+ // полиці
+ $('r-day').innerHTML = [[13,82],[24,64],[22,71],[14,58],[12,90],[23,47]].map(([i, s]) => card(i, {sold: s})).join('');
+ const HQ = {32: 'Колоть орехи стало намного проще и быстрее'};
+ $('g-hit').innerHTML = [10,32,31,15,26,30].map((i, k) => card(i, {rank: k + 1, buys: [1240,980,870,760,640,590][k].toLocaleString('ru-RU'), quote: HQ[i]})).join('');
+ const bx = jb('boxes'), bs = [39,45,44,40,33,29];
+ $('r-box').innerHTML = bs.map(i => card(i, {save: 1})).join('') + tail('catalog.html#boxes', bx.items.length - bs.length, word(bx.items.length - bs.length, ['бокс','бокса','боксов']) + ' в каталоге');
+ $('boxL').textContent = `Все боксы (${bx.items.length}) →`;
+ const wn = new Set([...jb('obuv').items, ...jb('teplo').items]).size, ws = [62,8,6,1,2,63,58,59,51];
+ $('g-win').innerHTML = ws.map((i, k) => card(i, {left: k % 3 === 1 ? 4 + k : 0})).join('') + tail('catalog.html#obuv', wn - ws.length, 'тёплых вещей и обуви');
+ $('winL').textContent = `Вся зима (${wn}) →`;
+ $('g-cheap').innerHTML = [53,56,49,52].map(i => card(i)).join('');
+ $('giftL').textContent = `Все подарки (${jb('podarki').items.length}) →`;
+
+ // було → стало
+ const PR = [['Нагар на посуде','отмывается без усилий',14],['Засор в раковине','прочищено без сантехника',23],['Мёрзнут колени','тепло и поддержка',31],['Редеют волосы','выглядят гуще',15],['Мыши и насекомые','отпугиватель без химии',18],['Пятна пота','одежда чистая',34],['Мёрзнут ноги','тепло весь день',51],['Скользко зимой','уверенный шаг по льду',48]];
+ $('prob').innerHTML = PR.map(([t, r, i]) => `<a class="pb" href="#" data-buy="${i}"><img src="img/p${i}.jpg" alt=""><span><b>${t}</b><span class="arr">→ ${r}</span><small>от ${fmt(P[i].p)}</small></span></a>`).join('');
+
+ // подарунки: вкладки за ситуацією
+ const G = {'Для неё':[65,47,49,1,11,6],'Для него':[29,58,8,51,44,32],'Детям':[36,59,2,0,63,53],'Коллеге, учителю':[49,53,47,65,0,33],'До 150 000':[49,53,36,47,24,1]};
+ window.showG = k => { $('gchips').innerHTML = Object.keys(G).map(t => `<button class="chip${t === k ? ' on' : ''}" data-g="${t}">${t}</button>`).join(''); $('g-gift').innerHTML = G[k].slice(0, 5).map(i => card(i)).join(''); };
+ showG('Для неё');
+
+ // відео
+ $('r-vid').innerHTML = [[26,'Швабра 360°'],[13,'Распылитель масла'],[32,'Орехокол'],[10,'Отбеливание зубов'],[62,'Угги Orange'],[14,'Очиститель посуды']].map(([i, t]) => `<a class="vid" href="#" data-buy="${i}"><img src="img/p${i}.jpg" alt=""><span class="pl"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="#17211b"><path d="M8 5v14l11-7z"/></svg></i></span><span class="cap">${t}<b>${fmt(P[i].p)}</b></span></a>`).join('');
+
+ // відгуки: перший — реальний з сайту, решта — місця для реальних
+ const R = [[32,'Очень довольна покупкой! Колоть орехи стало намного проще и быстрее, а главное — никаких осколков скорлупы по всей кухне.','Мехринисо Курбанова',0],[26,'[Отзыв покупателя с фото — из базы отзывов]','[Имя, город]',1],[62,'[Отзыв покупателя с фото — из базы отзывов]','[Имя, город]',1]];
+ $('r-rev').innerHTML = `<div class="rsum"><b class="ph">4,8</b><div><div class="st" style="color:#f5a400">★★★★★</div><span class="ph" style="font-size:13px">по [N] отзывам</span></div></div>` + R.map(([i, t, w, ph]) => `<div class="rv"><div class="st">★★★★★</div><p style="margin:6px 0 0"${ph ? ' class="ph"' : ''}>${esc(t)}</p><div class="who"><img src="img/p${i}.jpg" alt=""><span><b>${esc(w)}</b><br>${esc(P[i].n)}</span></div></div>`).join('');
+
+ // ви дивились (у проді — з localStorage)
+ $('seenr').innerHTML = [32,26,62].map(i => sc(i, `<button data-buy="${i}">Заказать</button>`)).join('');
+
+ // таймери
+ const tick = () => { const now = new Date();
+  const m = new Date(now); m.setHours(24, 0, 0, 0); let s = Math.max(0, (m - now) / 1000 | 0);
+  $('cdDay').innerHTML = `<b>${pad(s / 3600 | 0)}</b>:<b>${pad(s % 3600 / 60 | 0)}</b>:<b>${pad(s % 60)}</b>`;
+  let ny = new Date(now.getFullYear(), 11, 31, 23, 59, 59); if (ny < now) ny = new Date(now.getFullYear() + 1, 11, 31, 23, 59, 59);
+  s = (ny - now) / 1000 | 0;
+  $('cdNY').innerHTML = `<b>${s / 86400 | 0}</b>дн <b>${pad(s % 86400 / 3600 | 0)}</b>ч <b>${pad(s % 3600 / 60 | 0)}</b>мин`; };
+ tick(); setInterval(tick, 1000);
+
+ // соц. доказ (у проді — лише реальні замовлення з CRM); не показуємо, коли видно мінікошик
+ const T = [['Дилноза','Самарканд',62],['Азиз','Ташкент',32],['Малика','Наманган',13],['Бахтиёр','Бухара',8],['Нигора','Фергана',26]];
+ let ti = 0;
+ const pop = () => { if (cart.length) return; const [n, c, i] = T[ti++ % T.length]; const e = $('toast');
+  e.innerHTML = `<img src="img/p${i}.jpg" alt=""><span><b>${n}, ${c}</b> заказал(а) «${esc(P[i].n)}» <span style="color:var(--mut)">· ${2 + ti % 7} мин назад</span></span>`;
+  e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 4500); };
+ setTimeout(pop, 6000); setInterval(pop, 16000);
+}
+
+if (PAGE === 'catalog') {
+ $('cnav').innerHTML = J.map(j => `<a href="#${j.id}" data-j="${j.id}">${esc(j.t)} <i>${j.items.length}</i></a>`).join('');
+ $('csecs').innerHTML = J.map(j => `<section class="csec" id="${j.id}">
+  <div class="sh"><div><h2>${esc(j.t)}</h2><p>${esc(j.s)} · <b>${j.items.length} ${word(j.items.length)}</b> от ${fmt(jmin(j))}</p></div></div>
+  <div class="grid">${j.items.map(i => card(i, {lazy: 1, save: j.id === 'boxes'})).join('')}</div></section>`).join('');
+ // липка навігація під шапкою, підсвітка поточного розділу
+ const nav = $('cnav'), hdr = document.querySelector('header');
+ const place = () => { const h = hdr.offsetHeight; nav.style.top = h + 'px'; document.documentElement.style.scrollPaddingTop = h + nav.offsetHeight + 8 + 'px'; };
+ place(); addEventListener('resize', place);
+ const mark = id => { for (const a of nav.children) { const on = a.dataset.j === id; a.classList.toggle('on', on); if (on) nav.scrollTo({left: a.offsetLeft - 14, behavior: 'smooth'}); } };
+ const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) mark(e.target.id); }, {rootMargin: '-45% 0px -50% 0px'});
+ for (const s of document.querySelectorAll('.csec')) io.observe(s);
+ if (location.hash.length > 1) { const s = document.getElementById(location.hash.slice(1)); if (s) setTimeout(() => s.scrollIntoView(), 50); }
+}
+
+// режим підписів блоків
+const nt = () => document.body.classList.toggle('notes', true);
+nt();
+upd();
+}
+</script>
+</body>
+</html>
